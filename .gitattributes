@@ -1,0 +1,14 @@
+# Keep baseline, generated HTML, source fragments and licence checksums byte-exact.
+* -text
+*.md text eol=lf
+*.py text eol=lf
+*.cjs text eol=lf
+*.js text eol=lf
+*.html linguist-generated=true
+*.png binary
+*.jpg binary
+*.webp binary
+*.pdf binary
+*.ttf binary
+*.ico binary
+*.zip binary
