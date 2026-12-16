@@ -1,0 +1,192 @@
+// 04 · A solved wave travels across the glass. Surface and tentacles have different inertia.
+function jelly(p,t){
+ const fillLevel=thumb?p:clamp(water,-.017,1.017),lum=thumb?p:clamp(bodyLight);
+ const k=ramp(fillLevel,.12,.915),tide=thumb?0:waterTheta+hoverX*.015,f=(a,b)=>color(a,b,k);
+ const level=315-169*fillLevel,phase=t*1.22;
+ const boundary=x=>waterline(x,t,fillLevel,tide);
+ const ax=500+(thumb?0:fishX),depth=thumb?-109*p:fishY;
+ const ay=clamp(388+depth+4*hoverY,boundary(ax)+62+36*lum,394);
+ function tank(n){
+  shadow(9,15,24,n?'#0008':'#12606d3f');box(286,77,428,444,112,n?'#0d2247':'#bddfeb');unshadow();
+  box(291,81,418,433,112,vert(81,514,...(n?['#0f325b','#084160','#032355']:['#caebf3','#f1fef7','#94dae8'])));
+  track(291,81,418,433,112,24,2,6,n?'#001931c2':'#1386a761');
+ }
+ ground(506,522,293,.96);glow(501,518,235,'#10e4f4ae',.16);
+ stamp('g',200,12,615,585,()=>tank(false));stamp('gN',200,12,615,585,()=>tank(true),0,0,k);
+ scope(()=>{
+  box(295,85,410,426,107);c.clip();
+  function lineWater(back,col,strokeCol){
+   c.beginPath();c.moveTo(285,545);
+   for(let i=0;i<=140;i++){
+    const x=290+i*3;c.lineTo(x,boundary(x)+(back?-12+4*sin(x*.047+phase*1.2):0))
+   }
+   c.lineTo(712,545);c.closePath();fill(col);stroke(strokeCol,1.65)
+  }
+  // Light returning from the back wall, seen through the air gap.
+  const lip=boundary(500);
+  for(let x of [306,686]){
+   rect(x-7,100,15,350,horiz(x-7,x+8,'#86ddff00','#4ccce44b','#bbf5ff10'))
+  }
+  glow(480,lip-4,203,'#54d2e93d',.21);
+  lineWater(true,vert(level-33,level+35,f('ecfff7','9df7ff'),f('3bd6df','2ccada'),f('108eaf','03528a')),'#ffffffae');
+  lineWater(false,vert(level-9,502,f('54ede0','07a8be'),f('0ca6d6','104882'),f('185e9c','080c39')),'#eeffff');
+  scope(()=>{
+   c.clip();
+   const R=rnd(176);
+   for(let i=0;i<26;i++){
+    let x=303+R()*497+11*sin(i*19+t),w=5+R()*35;
+    const a=x-98+14*sin(phase*.66+i);
+    poly([x,level-44,x+w,level-44,a+w*.76,507,a,507],vert(level,483,'#b6ffff13','#99feff00'))
+   }
+   fade(.51+k*.26,()=>glow(ax,ay-5,182,f('ffbf72','bd46ff'),.87));
+   for(let j=0;j<3;j++){
+    let x=345+j*160;
+    glow(x,level,103,'#7fffff6c',.61)
+   }
+   glow(510,509,214,'#34f8ff9f',.32);
+   stamp('caustic',296,407,422,110,()=>{
+    const r=rnd(787);
+    for(let h=0;h<90;h++){
+     const x=301+r()*404,y=469+r()*39,a=r()*21+7;
+     c.beginPath();c.moveTo(x-a,y+9);c.bezierCurveTo(x-a*.29,y+1,x-a*.57,y-7,x+a,y+6);
+     stroke('#56e4f321',.68+r()*2)
+    }
+   },8*sin(phase),3*cos(phase));
+   // Two uncorrelated ripple fields cast a moving mesh onto the floor.
+   stamp('pool',268,434,467,85,()=>{
+    for(let i=-2;i<15;i++)for(let j=0;j<5;j++){
+     const x=i*33+288+19*sin(i*5.77+j*2.6),y=451+12*j+7*cos(i*3+j);
+     c.beginPath();c.moveTo(x,y);
+     c.bezierCurveTo(x+11,y+7,x+12,y-7,x+29,y-3);
+     c.quadraticCurveTo(x+35,y+4,x+21,y+9);
+     stroke('#80fffa24',1.12)
+    }
+   },14*cos(phase*.81),4*sin(phase*.7));
+   for(let i=0;i<149;i++){
+    const x=300+R()*400+5*cos(t+i*4),y=515-((R()*390+t*(8+R()*14))%410),size=.23+R()**4*5.12;
+    const alpha=.24+R()*.58;
+    if(y<level-45)continue;
+    if(i%8===0&&size>2){
+     const a=size*1.35;
+     dot(x,y,a,rad(x-.3*a,y-.34*a,1.5*a,'#ffffff8a','#3f87b935','#5cfaff32','#89ffffbb'),'#9bf6ff86',.64);
+     dot(x-.33*a,y-.37*a,a*.24,'#dcffff');
+    }else{
+     if(size>2.7)glow(x,y,4*size,'#5efbff66');
+     fade(alpha,()=>dot(x,y,size*.38,'#e5ffff'))
+    }
+   }
+  });
+  const breathe=sin(t*2.21),stretch=thumb?0:clamp(-fishW*.0009,-.151,.156);
+  const neon=ramp(lum,.19,.92);
+  const tissue=(a,b)=>color(a,b,neon);
+  group(ax,ay,()=>{
+   const r=rnd(466);
+   // Thin marginal tentacles, staggered by their attachment on the bell.
+   const trails=[vert(0,162,tissue('ffd774','90f2ff'),tissue('fa8b69','f7acff'),'#ffe1f300'),vert(0,165,'#fffad1','#fff2edad','#f7fcff00')];
+   for(let i=0;i<51;i++){
+    const b=(r()-.5)*146,s=r()*5,m=44+r()*125;
+    c.beginPath();c.moveTo(b,4);
+    for(let j=1;j<=23;j++){
+     const v=j/23,d=v*m,px=b*(1-v*.32)+v*18*sin(s+d*.047-2.3*t)+v*14*sin(v*4.9-t*2)+(thumb?0:stream[j]*v*(.6+.55*m/169));
+     c.lineTo(px,4+d*(1+stretch*.37)+(thumb?0:plume[j]*v))
+    }
+    stroke(trails[i%2],.37+.95*r())
+   }
+   // Frilled oral arms, lit through translucent tissue.
+   for(let i=0;i<5;i++){
+    let start=i*13-26;
+    const len=114+r()*38;
+    const strand=vert(0,len,'#fffde4',tissue('ff815d','f39dff'),'#fff0');
+    c.beginPath();
+    for(let j=0;j<=144;j++){
+     const q=j<73?j/72:2-j/72,u=q*len;
+     let curl=sin(t*2-u*.12+i*1.21),twine=sin(u*.5-t*3+i*.9);
+     let px=start+curl*7+twine*3.2+12*sin(u*.065-t*1.79)*q+(thumb?0:stream[round(q*22)]*q*.94);
+     c.lineTo(px+(j<73?1:-1)*(8+4*twine)*(1-q*.82),u*(1+stretch*.66))
+    }
+    c.closePath();fade(.53,()=>fill(strand));stroke(strand,.87)
+   }
+   // A transparent scalloped bell with curved meridians and a refracting edge.
+   group(0,0,()=>{
+    const shell=n=>{
+     const col=(l,d)=>n?d:l;
+     const r=rnd(4851);
+     oval(0,6,83,20,rad(0,4,84,col('#ffdab4','#f7bef3'),col('#ea5f43','#992098'),col('#a233397d','#5b1a8fb8')),col('#ffb984','#cca4ff'),1.6);
+     const bell=new Path2D('M-88 5C-88 -48 -53 -84 -8 -85C45 -87 87 -59 88 5');
+     for(let j=0;j<16;j++){let x=88-11*j,y=6+10*sin(j*PI/16);bell.quadraticCurveTo(x-5.5,y+7,x-11,y)}bell.closePath();
+     fill(rad(-15,-59,107,...(n?['#ffdaff','#ef72f0cb','#8733c4ae','#68dbffda']:['#fff8b5','#ffb447ed','#ee4929cb','#fcb061ee'])),bell);
+     scope(()=>{
+      c.clip(bell);
+      for(let i=-15;i<=15;i++){
+       const b=sin(i*.103)*88;
+       c.beginPath();c.moveTo(0,-83);c.bezierCurveTo(b*.79,-75,b*1.1,-36,b,16);stroke('#fff8eb60',i%3?.6:1.37)
+      }
+      for(let j=0;j<630;j++){
+       const x=r()*184-92,y=r()*103-83,sz=.27+r()**4*1.76;
+       dot(x,y,sz,j%4?'#fff8de77':'#ffffffe0')
+      }
+      glow(-32,-59,38,'#ffffff76',.43);glow(9,12,103,'#ccffffad',.092);
+      for(let i=0;i<33;i++){
+       let x=-88+i*5.5;
+       oval(x,10+6*sin(PI*i/32),2,6,'#fff7ff88')
+      }
+      grain(-90,-88,180,113,.24)
+     });
+     stroke('#fff5ead4',1.63,bell);
+     path('M-74 -32Q-52 -74 -11 -76Q-49 -66 -62 -34Q-74 -27 -74 -32Z','#fffdf9a3')
+    };
+    if(neon<.999)stamp('bell',-96,-92,192,131,()=>shell(false));
+    stamp('bellN',-96,-92,192,131,()=>shell(true),0,0,neon);
+    // Four internal canals are visible through the bell. Emission runs from the apex to the margin.
+    fade(.49,()=>{
+     for(let j=0;j<4;j++)group((j-1.5)*22,-32+4*sin(PI*j/3),()=>{
+      const ink=tissue('ffe897','d0efff');
+      path('M-4 7C-23 -9 4 -24 10 -10Q18 5 2 9Q12 -13 2 -11Q-8 -9 -4 7Z',ink);
+      path('M0 7Q-2 -2 5 -8',null,'#fff6e398',1.3)
+     },(j-1.5)*.34)
+    });
+    fade(.29+.57*neon,()=>{
+     for(let i=0;i<13;i++){
+      const u=i/12;
+      const x=sin((u-.5)*2.44)*84,y=5+13*sin(u*PI);
+      const phi=(t*.57+u*.17)%1;
+      glow(x,y,5+3*sin(t*2.8+i),neon>.54?'#64edffb7':'#ffed9ca6',.82);
+      fade(sin(PI*phi),()=>dot(x*sin(1.57*phi),-80+(80+y)*phi,1.6,'#fffdf4ef'))
+     }
+    })
+   },0,1+.078*breathe-stretch*.23,1-.115*breathe+stretch*.36)
+  },.087*sin(phase)-hoverX*.085+(thumb?0:fishV*.00082),.66+lum*.37);
+  fade(.27,()=>lineWater(false,vert(level,510,'#c0fffc6d','#92dcee00','#0177ad22'),'#fff'));
+  for(let j=0;j<42;j++){
+   let x=303+j*9.5;const a=1.7+1.5*cos(x+t);
+   oval(x,boundary(x)-1,a*1.8,a*.43,'#dfffffae')
+  }
+  if(!thumb)for(let o of drops){
+   fade(min(1,o.life*5),()=>{dot(o.x,o.y,o.r,'#86f8ff7d','#fff8',.7);dot(o.x-.29*o.r,o.y-.32*o.r,.42*o.r,'#fff')})
+  }
+  // Short reflected strips inside the curved walls and a double meniscus.
+  for(let x of [301,699]){
+   const h=boundary(x),di=x<500?1:-1;
+   group(x,h,()=>{
+    path('M-4 -17Q1 3 22 9Q4 7 -4 2Z',vert(-18,9,'#ffffffc2','#affeef45'));
+    path('M-3 -13Q1 0 16 7',null,'#e8fcffb8',1.44);
+    rect(-3,3,9,186,horiz(-3,6,'#04779883','#7dfcffa6','#68e4ff00'))
+   },0,di,1)
+  }
+  stamp('shadow',280,68,440,469,()=>track(296,86,408,423,106,22,0,-8,'#031b5391'))
+ });
+ lit('crystal',277,68,446,460,k);
+ scope(()=>{
+  box(285,78,430,441,109);c.clip();
+  const x=306+hoverX*13;
+  const film=hoverX*14+hoverY*7;
+  path('M293 292Q291 179 318 142Q346 98 399 95Q338 104 310 178L304 346Z',vert(90,325,'#ecffff4e','#e1ffffa1','#fff0'));
+  path('M395 515Q307 497 301 394L312 419Q327 481 395 503Z',vert(402,510,'#6fdcff1d','#f4fffac1'));
+  group(film,0,()=>path('M358 87L419 87L354 224L315 242Z',vert(89,224,'#ffffff30','#fff0')));
+  path('M'+x+' 282L'+x+' 181Q326 104 414 97Q347 128 342 189L332 263Z',vert(98,282,'#fffa','#fff2','#fff0'));
+  path('M309 177Q320 112 376 102',null,'#ffffffd2',5.6);
+  path('M683 218L687 394Q686 430 669 451L667 236Z',vert(219,450,'#fff0','#fffb','#fff0'));
+  path('M365 488Q428 510 563 497Q612 496 636 484',null,'#affeff95',2.7)
+ })
+}
+

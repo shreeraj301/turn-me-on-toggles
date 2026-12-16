@@ -1,20 +1,23 @@
 # Turn Me On
 
-A collection of six live, tactile switches. **The individual toggle is the homepage.** The owner chose Kinetic Serif and mobile layout C. The desktop layout is locked.
+Six silent, tactile switches. The intended homepage is a single live object. The desktop composition is locked, the identity is Kinetic Serif and the phone choice is Mobile C.
 
-**Continue here** → [Current state and execution plan](docs/PLAN.md) · [Project log](docs/LOG.md) · [Session workflow](AGENTS.md)
+**New session** → [Start here](START-HERE.md) · [Current checkpoint](docs/STATE.md) · [Plan](docs/PLAN.md) · [Project log](docs/LOG.md)
 
-The latest working phone preview is [Turn-Me-On-Mobile-C.html](Turn-Me-On-Mobile-C.html). Download the raw file and open it locally in a browser. It runs offline. On a large screen it displays a phone simulator. Choose **All toggles** and rotate the preview to see the grid change. Swipe empty space to browse, drag a mechanism to operate it, or tap a tile to open it.
-
-The next milestone is a single responsive standalone build, pending the owner's go. No production app or deployment is implied by these design previews.
-
-| Review | Purpose |
+| Open locally | Purpose |
 | --- | --- |
-| [Chosen mobile C](Turn-Me-On-Mobile-C.html) | Full wordmark, swipe, two columns in portrait and four in landscape |
-| [Earlier mobile comparison](Turn-Me-On-Mobile.html) | Three interactive studies, retained for history |
-| [Kinetic Serif review](studio/kinetic/Turn-Me-On-Kinetic-Serif/Kinetic-Serif-Review.html) | Desktop visual reference and logo tests. Its phone mockups predate C. |
-| [Identity guide](studio/kinetic/Turn-Me-On-Kinetic-Serif/Kinetic-Serif-Guide.pdf) | Wordmark, paired On icon, typography, colours and motion |
+| [Mobile C](Turn-Me-On-Mobile-C.html) | Approved phone layout. Swipe empty space, drag the object, open All toggles and rotate. |
+| [Original live build](handoff/Turn-Me-On-Handoff/baseline/Turn-Me-On.html) | Six original controllers and physical behavior. Its gallery-first entry is obsolete. |
+| [Kinetic Serif review](studio/kinetic/Turn-Me-On-Kinetic-Serif/Kinetic-Serif-Review.html) | Locked desktop board, paired On icon and lettering. |
+| [Brand guide](studio/kinetic/Turn-Me-On-Kinetic-Serif/Kinetic-Serif-Guide.pdf) | Identity rules. [Mobile C](docs/BRIEF.md) supersedes the guide's phone study. |
+| [Earlier mobile comparison](Turn-Me-On-Mobile.html) | Historical A/B/C comparison and frozen font source. |
 
-## Changing sessions
+Download the HTML and open it offline. Product integration is pending a separate decision. There is no deployment in this workflow.
 
-Ask the outgoing agent for a **session handoff**. It should refresh the log, name the verified commit and give you a short block in chat to paste into a new session. A new agent can start with this repo URL and the current plan. No previous chat, private links, machine paths or long-running server are needed.
+## Continue development
+
+Run `python3 scripts/resume.py` from a Git checkout. Run `python3 scripts/verify.py` with Python 3.10+ and Node 18+ to reproduce the four current reference HTMLs. The [build guide](docs/BUILD-AND-QA.md) includes browser checks and local brand export instructions.
+
+**puwn** is this project's instruction to check the work, update the handoff records, push the reviewed checkpoint to this repository, verify the remote and return the next action. See [agent instructions](AGENTS.md) and [GitHub procedure](docs/GITHUB.md). All branches are public.
+
+[Brief](docs/BRIEF.md) · [Decisions](docs/DECISIONS.md) · [Design](docs/DESIGN.md) · [QA](docs/QA.md) · [Lessons](docs/LESSONS.md)

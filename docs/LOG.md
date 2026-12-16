@@ -2,6 +2,28 @@
 
 Newest first. [Current state and plan](PLAN.md) · [Session workflow](../AGENTS.md)
 
+## 2026-12-16 · One public repository and puwn
+
+The owner chose this repository for Turn Me On only. Keep main stable and use work/current here for unfinished work. The command puwn means update the records, verify and push the reviewed snapshot, check the remote and report the next action. A low-context signal at 20% triggers the handoff. The earlier nine-file checkpoint was verified at 6888d9b.
+
+Added root startup instructions, current state, decisions, lessons, design and QA records plus the resume, checkpoint, handoff and verification scripts. Restored the six editable controllers and mobile and identity builders. The gallery builder uses public embedded fonts. Missing review inputs can be restored locally from the identity review. See [public scope and omissions](BUILD-AND-QA.md).
+
+The four active reference exports reproduced byte for byte. Browser checks exercised both original and phone switches and seven emulated rotations. The first desktop test treated a CSS uppercase transform as a title mismatch. Comparing the underlying title resolved that test without changing the board. [QA](QA.md) records commands, limits and the local brand export. No product integration, loader or deployment.
+
+**Next** · Await the owner's integration decision, then freeze both endpoint references for each controller before building the new shell.
+
+## 2026-12-16 · Private session transfer (historical)
+
+The owner requested one ZIP after the interrupted GitHub upload. This local snapshot brings the omitted project sources, original assets, identity package, references and tests together with the previews. Use the outer START-HERE.md. The source now resolves fonts from the transfer. The brand review builder uses the delivered image order and test launchers accept a CHROMIUM override. The visual deliverables and mechanics baseline are unchanged.
+
+All five delivered HTML files reproduced byte for byte. The offline Chromium interaction and rotation checks passed at all seven phone presets. [Verification steps](BUILD-AND-QA.md). Physical device coverage is still outstanding.
+
+**Pick up here.** Verify the package, compare the current public head with the recorded checkpoint and preserve anything newer. Continue the appropriate authorized task. The next product milestone is a unified hero-first offline build after the owner's go. No loader or site deployment was performed.
+
+## 2026-12-16 · GitHub continuity checkpoint
+
+The owner requested a repo log and a reusable session handoff. The public repository was initially empty. A settings commit and [6888d9b](https://github.com/shreeraj301/turn-me-on-toggles/commit/6888d9b852feda8f995ea45ce31a1b07a5bd56f4) established nine files on main. The larger upload was interrupted. Automatic approval review blocked some uploads with uncertain public sensitivity. Private history stayed out of the repository. [Exact scope and next steps](GITHUB.md).
+
 ## 2026-12-16 · Mobile C confirmed
 
 The owner chose swipe navigation with the full logo. Portrait All toggles uses two columns. The landscape follow-up explicitly restores four columns when rotated. Desktop stays unchanged. The six items fill three portrait rows or one full landscape row followed by two tiles on the left. Blank space after the last tile has no controls.

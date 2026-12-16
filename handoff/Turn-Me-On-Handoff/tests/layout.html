@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8"><title>Turn Me On • layout checks</title>
+<style>body{margin:0;font:15px system-ui;background:#e8e8e8}iframe{border:none;display:block;background:#fff}main{display:flex;gap:12px;padding:14px}h3{margin:0 0 9px}header{padding:10px 16px;background:white;display:flex;gap:28px}#monitor{font-size:15px;width:450px;line-height:1.7}a{color:#295070}</style>
+<header><a href="layout.html">Widths</a> <a href="layout.html?size=7">Seven items</a> <a href="layout.html?size=100">Hundred items</a> <a href="layout.html?size=other">Other widths</a></header>
+<main></main>
+<script>
+const size=new URLSearchParams(location.search).get('size');
+function embed(w,h,file,caption){
+ const box=document.createElement('div'),tag=document.createElement('h3'),doc=document.createElement('iframe');
+ box.append(tag,doc);tag.textContent=caption;doc.width=w;doc.height=h;doc.title=caption;doc.src=file;document.querySelector('main').append(box);
+ return doc
+}
+if(!size){
+ embed(390,844,'Turn-Me-On.html','Phone • 390 × 844');
+ embed(390,844,'Turn-Me-On.html#/toggle/pull-cord','Phone • 390 × 844 • detail');
+ embed(320,568,'Turn-Me-On.html#/toggle/living-tide','Compact • 320 × 568');
+}else if(size==='other'){
+ embed(768,836,'Turn-Me-On.html','Tablet • 768 × 836');
+ embed(560,320,'Turn-Me-On.html#/toggle/moonfold','Landscape • 560 × 320')
+}else{
+ const doc=embed(765,790,'trial'+size+'.html','Reordered collection • '+size);
+ const monitor=document.createElement('aside');monitor.id='monitor';document.querySelector('main').append(monitor);
+ doc.onload=()=>{
+  const root=doc.contentDocument;
+  function log(){
+   const rows=[...root.querySelectorAll('.switch')],live=[...root.querySelectorAll('.stage canvas')].filter(c=>c.width>1&&c.height>1);
+   const seen=live.filter(c=>{const b=c.closest('.tile').getBoundingClientRect();return b.height>0&&b.bottom>0&&b.top<790});
+   monitor.innerText=['Mounted switch elements     '+rows.length,'Allocated art canvases     '+live.length,'Visible art canvases     '+seen.length,'Loading or drawing failures     '+root.querySelectorAll('[data-error]').length,'Visible states',...seen.map(v=>{const sw=v.nextElementSibling;return sw.getAttribute('aria-label')+' = '+sw.getAttribute('aria-checked')})].join('\n')
+  }
+  setInterval(log,250);log()
+ }
+}
+</script>

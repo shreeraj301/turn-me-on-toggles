@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f1ed">
+<title>Turn Me On · Mobile layouts</title>
+<link rel="icon" href="%icon%">
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+<svg class="bank" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4Q3 3 4 3H9M15 3H20Q21 3 21 4V9M21 15V20Q21 21 20 21H15M9 21H4Q3 21 3 20V15"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+<symbol id="gridicon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.2 14.5A8.7 8.7 0 0 1 9.5 3.8 8.7 8.7 0 1 0 20.2 14.5Z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="details" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.6v.15" stroke-width="2"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="10" rx="1.8" transform="rotate(-45 12 12)"/><path d="M3 10V6a3 3 0 0 1 3-3h4M7.5.8 10 3 7.5 5.2M21 14v4a3 3 0 0 1-3 3h-4m2.4-2.2L14 21l2.4 2.2"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="m4 20 6-6m-6 0v6h6M20 4l-6 6m6 0V4h-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.4"/><path d="M10 19h4"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><rect x="1.5" y="5" width="5" height="14" rx="1.35"/><rect x="9.5" y="5" width="5" height="14" rx="1.35"/><rect x="17.5" y="5" width="5" height="14" rx="1.35"/></symbol>
+</defs>
+</svg>
+<div id="work">
+<header class="bar">
+<div class="identity"><img class="word" src="%header%" alt="Turn Me On"><img class="short" src="%on%" alt="Turn Me On"><h1>Mobile layouts</h1></div>
+<nav id="layouts" class="segment" aria-label="Compare layouts">
+<button class="compare" data-layout="3"><svg><use href="#stack"/></svg>Compare</button>
+<button data-layout="0" aria-label="A, side arrows" title="A · Side arrows">A<span> · Sides</span></button>
+<button data-layout="1" aria-label="B, arrows below" title="B · Arrows below">B<span> · Below</span></button>
+<button data-layout="2" aria-label="C, swipe" title="C · Swipe">C<span> · Swipe</span></button>
+</nav>
+<nav id="grids" class="segment" aria-label="Compare grids" hidden>
+<button data-grid="0" class="compare">Both</button><button data-grid="2">2 columns</button><button data-grid="4">4 columns</button>
+</nav>
+<div class="tools">
+<label class="pick sizes"><svg><use href="#phone"/></svg><span id="dim"></span><svg class="down"><use href="#chev"/></svg><select aria-label="Preview size" id="size"></select></label>
+<button class="round" id="turn" title="Rotate the preview" aria-label="Rotate the preview"><svg><use href="#rotate"/></svg></button>
+<button class="round" id="actual" aria-label="Try edge to edge" title="Try on this screen"><svg><use href="#fit"/></svg></button>
+<button class="round" id="help" aria-label="How to compare" title="How to compare"><svg><use href="#details"/></svg></button>
+</div>
+</header>
+<main id="stage" aria-label="Live phone layouts"></main>
+<div id="strip">
+<div class="insight"><span id="which"></span><span id="suggest"></span></div>
+<div class="tools compactOnly"><label class="pick"><span id="dim2"></span><svg class="down"><use href="#chev"/></svg><select id="smallSize" aria-label="Phone size"></select></label><button class="round" id="turn2" title="Rotate phone" aria-label="Rotate phone"><svg><use href="#rotate"/></svg></button></div>
+</div>
+<footer class="dock">
+<div class="group">
+<button class="round" id="gallery" title="Compare grids" aria-label="Compare grids"><svg><use href="#gridicon"/></svg></button>
+<div class="group" id="chooser">
+<button class="round prev" id="back" aria-label="Previous toggle"><svg><use href="#arrow"/></svg></button>
+<label class="pick itemPick"><span id="chosenName"></span><svg class="down"><use href="#chev"/></svg><select id="object" aria-label="Toggle to preview"></select></label>
+<button class="round" id="forth" aria-label="Next toggle"><svg><use href="#arrow"/></svg></button>
+</div><button id="resume" hidden>Return to toggle</button>
+</div>
+<div class="segment" id="state" role="group" aria-label="Set the artwork lighting">
+<button data-light="0" aria-label="Light artwork"><svg><use href="#sun"/></svg><span>Light</span></button><button data-light="1" aria-label="Dark artwork"><svg><use href="#moon"/></svg><span>Dark</span></button>
+</div>
+<div class="end"><span id="savedShort"></span><button id="choose" class="solid">Choose<span>&nbsp;layout</span><svg><use href="#arrow"/></svg></button></div>
+</footer>
+</div>
+<template id="panel">
+<article class="option">
+<div class="frame"><div class="glass">
+<div class="world">
+<div class="surface"></div>
+<header class="top">
+<button class="insignia" tabindex="-1" aria-label="Turn Me On"><img class="brand-light" alt="" src="%header%"><img class="brand-dark" alt="" src="%reverse%"><img class="mini-light" alt="" src="%on%"><img class="mini-dark" alt="" src="%onDark%"></button>
+<button class="all">All toggles</button>
+<button class="full" aria-label="Hide interface" title="Hide interface"><svg><use href="#expand"/></svg></button>
+</header>
+<button class="sider left prev" aria-label="Previous toggle"><svg><use href="#arrow"/></svg></button>
+<button class="sider right" aria-label="Next toggle"><svg><use href="#arrow"/></svg></button>
+<footer class="base"><span class="title"></span><button class="speed" aria-label="Change speed">1×</button></footer>
+</div>
+</div></div>
+<button class="caption"><span class="letter"></span><span class="optionName"></span><svg class="open"><use href="#fit"/></svg><svg class="fav"><use href="#check"/></svg></button>
+</article>
+</template>
+<dialog id="info"><form method="dialog"><button class="round dismiss" aria-label="Close instructions"><svg><use href="#close"/></svg></button></form>
+<h2>Try the layouts</h2>
+<p>The phones share one scene. Tap or drag an object in any preview to compare it in motion. Change the lighting below, or use the speed button inside a phone.</p>
+<div class="notes">
+<p><b>A · Side arrows</b> keeps the desktop arrangement. The object shrinks to leave room for both hands.</p>
+<p><b>B · Arrows below</b> gives the object more width and keeps navigation in thumb reach.</p>
+<p><b>C · Swipe</b> uses the compact On mark. Swipe the space above or below the object. With a mouse, drag sideways on the background.</p></div>
+<p><b>All toggles</b> compares two and four columns. Tap a tile to open it, or drag its switch to operate it in place.</p>
+<p>Tap the four corners inside a phone to hide its interface. Tap empty space to return. In edge-to-edge view, tap the logo to leave.</p>
+<p class="muted">A, B and C switch layouts. Arrow keys browse. Space flips the toggle. G opens the grid. Escape goes back.</p>
+</dialog>
+<dialog id="decision">
+<form method="dialog"><button class="round dismiss" aria-label="Close selection"><svg><use href="#close"/></svg></button></form>
+<h2>Your mobile layout</h2>
+<p>Choose the homepage and grid separately.</p>
+<fieldset><legend>Homepage</legend><div id="choices"></div></fieldset>
+<fieldset><legend>All toggles</legend><div id="cols"></div></fieldset>
+<div id="result" hidden><textarea aria-label="Your choice" readonly rows="2"></textarea><p id="resultMsg" role="status"></p></div>
+<div class="actions"><button id="clear" class="plain">Clear</button><button id="pickIt" class="solid" disabled>Save choice</button><button id="copy" class="solid" hidden>Copy choice</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<div id="sr" class="sr" aria-live="polite"></div>

@@ -1,0 +1,124 @@
+// Rasterize the broad pools of studio light once, independently from the moving object.
+const field=$('#field'),backlight=field.getContext('2d',{alpha:false});
+let room=-1,wall=[],lastLevel=-1;
+function surroundings(s,v,p){
+ const amber=idx===0?pow(max(0,sin(PI*clamp(p))),4):0;
+ if(room!==idx){
+  room=idx;lastLevel=-1;
+  const live=c;
+  wall=[0,1,2].slice(0,idx===0?3:2).map(n=>{
+   const el=buffer(640,424);
+   c=el.getContext('2d',{alpha:false});
+   if(n===1){
+    rect(0,0,640,424,rad(281,150,408,'#'+s.glow,'#'+s.night));
+    rect(0,0,640,424,grad(0,0,512,424,'#a4b2ff08','#0604071a'))
+   }else if(n===2){
+    rect(0,0,640,424,rad(290,156,428,'#ffefcf','#f8c88e','#c47a68'))
+   }else{
+    rect(0,0,640,424,'#'+s.day);
+    rect(0,0,640,424,rad(137,67,511,'#fffef6b8','#fff9e100'));
+    rect(0,0,640,424,grad(0,0,640,424,'#77543304','#fff8eb00','#532d0417'));
+    const cast=['#fff5dd40','#fff79cef','#ffddc742','#48d8e937','#efb46a39','#ffcd9c54'][idx];
+    glow(314,idx===1?258:196,idx===1?251:286,cast,.75)
+   }
+   c.globalAlpha=n===1?.014:.025;
+   rect(0,0,640,424,c.createPattern(paper,'repeat'));c.globalAlpha=1;
+   return el
+  });
+  c=live
+ }
+ const level=round(v*500)+round(amber*500)*1000;
+ if(level===lastLevel)return;
+ lastLevel=level;
+ if(v<1){
+  backlight.drawImage(wall[0],0,0);
+  if(amber>.001){backlight.globalAlpha=amber;backlight.drawImage(wall[2],0,0)}
+ }
+ if(v>0){backlight.globalAlpha=v;backlight.drawImage(wall[1],0,0)}
+ backlight.globalAlpha=1
+}
+let restTimer=0,slowPaint=0,coastUntil=0;
+function renderStudy(s,time){
+ // On slower devices, keep the material plates at native resolution and only
+ // reduce the active surface. Stationary and held views always regain full detail.
+ const moving=abs(velocity)>.09||abs(pos-goal)>.006&&!down||
+  idx===2&&leaves.some(l=>abs(l.v)>.18)||idx===3&&abs(waterV)>.04||
+  idx===1&&(abs(chainV)>20||abs(cordV)>20||abs(omega)>.12)||
+  down?.moved&&performance.now()-down.sample<70;
+ if(moving&&!motion.matches&&slowPaint>=4)coastUntil=time+135;
+ const budget=coastUntil>time&&!motion.matches?max(.66,min(1.28,dpr*.76)):dpr;
+ const w=round(min(budget,dpr)*1000);
+ if(art.width!==w){art.width=w;art.height=round(.6*w);c=art.getContext('2d')}
+ const start=performance.now();
+ paint(s,raw,clock);
+ const dt=performance.now()-start;
+ if(!motion.matches&&dpr>.73&&time>=coastUntil){
+  if(dt>18)slowPaint=min(7,slowPaint+1);
+  else if(dt<11)slowPaint=max(0,slowPaint-1)
+ }
+}
+
+function wake(){
+ if(restTimer){clearTimeout(restTimer);restTimer=0}
+ if(!raf&&ready&&!menu.open&&!document.hidden){
+  if(performance.now()-last>240)last=0;
+  raf=requestAnimationFrame(frame)
+ }
+}
+function advance(h){
+ const w=studies[idx].stiffness,damp=[.78,.96,.99,.79,.86,.82][idx];
+ let force=goal-pos;
+ // Magnetic ends, a cam with eight shallow detents and the fan's over-centre joint.
+ if(idx===0)force*=1+.35*pow(cos(pos*PI),6);
+ if(idx===4)force-=.014*sin(pos*8*TAU);
+ if(idx===5)force*=.91+.52*pow(sin(pos*PI),4);
+ velocity+=(force*w*w-2*w*damp*velocity)*h;
+ pos+=velocity*h;
+ if(pos<-.012||pos>1.012){pos=clamp(pos,-.012,1.012);velocity*=-.13}
+ if(abs(pos-goal)<.00018&&abs(velocity)<.002){pos=goal;velocity=0}
+}
+function frame(time){
+ raf=0;if(menu.open||document.hidden)return;
+ const dt=last?clamp((time-last)*.001,.001,.075):1/60;last=time;
+ const s=studies[idx],reduce=motion.matches;
+ const previous=raw;
+ if(reduce){
+  if(!down?.moved)pos=goal;
+  velocity=cord=cordV=press=hover=hoverX=hoverY=toss=0;
+  resetBodies(pos)
+ }else{
+  clock+=dt*speed;
+  hoverX=snap(hoverX,fx,15,dt);hoverY=snap(hoverY,fy,15,dt);hover=snap(hover,hot,15,dt);
+  press=snap(press,+!!down,down?39:20,dt);
+  if(down?.moved&&performance.now()-down.sample>55)velocity=snap(velocity,0,31,dt,.001);
+  let n=Math.ceil(dt*speed*150),h=dt*speed/n;
+  while(n--){
+   if(!down||idx===1)advance(h);
+   raw=clamp(pos,idx===0?-.008:0,idx===0?1.008:1);
+   bodyTick(h)
+  }
+ }
+ raw=idx===0?clamp(pos,-.008,1.008):clamp(pos);
+ if(!reduce&&idx===3&&(previous<.51)!==(raw<.51)&&!down)splash(500+hoverX*102,.72);
+ if(!reduce&&idx!==1){
+  const tilt=[1.6,0,1.85,1.25,3.2,2.1][idx];
+  art.style.transform='rotateX('+(-hoverY*tilt).toFixed(3)+'deg) rotateY('+(hoverX*tilt).toFixed(3)+'deg) scale('+(1-press*.006).toFixed(4)+')'
+ }else art.style.transform='';
+ let v=clamp(raw);
+ if(idx===0)v=ramp(raw,.32,.91);
+ if(idx===1)v=1-heat;
+ if(idx===2)v=leaves.reduce((s,l)=>s+l.q,0)/5;
+ if(idx===3)v=clamp(water);
+ if(idx===4)v=1-Math.pow(1-iris,1.42);
+ if(idx===5)v=ramp(v,.22,.78);
+ if(abs(v-prevt)>.0003||dirty||pos===goal&&prevt!==v){
+  if((v>.47)!==(prevt>.47)||dirty)root.toggleAttribute('data-dark',v>.47);
+  prevt=v
+ }
+ surroundings(s,v,raw);
+ renderStudy(s,time);dirty=false;
+ if(reduce)return;
+ const moving=abs(cord)+abs(cordV)+abs(velocity)+abs(hoverX-fx)+abs(hoverY-fy)+abs(hot-hover)+abs(+!!down-press)>.0001||!down&&(pos!==goal||bodiesMoving())||down&&(idx===1||idx===3||idx===5&&bodiesMoving()||idx===4&&(abs(iris-cam)>.0001||abs(8*raw-round(8*raw))<.027&&abs(iris-raw)>.0001));
+ if(moving||art.width!==round(dpr*1000))wake();
+ else if(idx===0||idx===3||idx===1&&heat>0)restTimer=setTimeout(wake,idx===3?16:32)
+}

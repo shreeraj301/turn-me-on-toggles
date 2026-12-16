@@ -1,0 +1,42 @@
+// One switch state follows the viewer between studies. Match the animation clock to elapsed time.
+const studies=[
+ ['Paper Valley',valley,'f4f1e9','101828','273d60',[500,300,796,351,175],.248,'drag to switch',426,12.8],
+ ['Pull Cord',lamp,'f4e3cc','161525','433047',[500,300,556,530,140],.287,'pull the cord',99,13.5],
+ ['Split Flap',flap,'f1e7df','21181c','4b3034',[500,300,834,280,34],.208,'swipe down',166,8.4],
+ ['Living Tide',jelly,'def0ef','041728','083a52',[500,298,436,450,114],.263,'drag up to fill',-170,8.4],
+ ['Aperture',lens,'e1e2df','101116','32323b',[500,300,480,480,240],.284,'turn the ring',270,8.2],
+ ['Moonfold',fan,'f5eade','191529','382e46',[500,284,770,471,165],.311,'sweep across',347,6.4]
+].map(([name,draw,day,night,glow,bounds,hintOffset,gesture,distance,stiffness])=>({name,draw,day,night,glow,bounds,hintOffset,gesture,distance,stiffness}));
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const rig=$('#rig'),pages=$('#pages'),list=$('#list'),speedBtn=$('.speed');
+let idx=0,pos=0,goal=0,down=null,last=0,clock=0,focus=false,raf=0,fx=0,fy=0,hot=0,dirty=true,ready=false,prevt=-1;
+let revision=0;
+const idle=window.requestIdleCallback?fn=>window.requestIdleCallback(fn,{timeout:750}):fn=>setTimeout(fn,120);
+// Build the other set of material layers once while idle, after the first frame.
+function prepareLayers(){
+ const run=++revision;
+ if(idx===4||!ready)return;
+ idle(()=>{
+  if(run!==revision||down||document.hidden||menu.open||pos!==goal)return;
+  const live=c,value=raw;thumb=true;
+  try{
+   c=buffer(8,5).getContext('2d');raw=1-goal;
+   paint(studies[idx],raw,clock)
+  }finally{raw=value;c=live;thumb=false}
+ })
+}
+function size(refresh=true){
+ const w=stage.offsetWidth;coastUntil=0;
+ const zoom=min(1.28,innerHeight*.946/(w*.6),innerWidth*.952/(w*[.82,.61,.86,.48,.514,.817][idx]));
+ stage.style.setProperty('--zoom',zoom.toFixed(4));
+ const budget=(navigator.deviceMemory||8)<=4?1.56:2.18;
+ const ratio=min(budget,max(.58,w*(focus?zoom:1)*max(1.06,window.devicePixelRatio||1)/1000));
+ if(abs(ratio-dpr)>.02||art.width===300||art.width!==round(dpr*1000)){
+  dpr=ratio;art.width=round(1000*dpr);art.height=round(600*dpr);cache.clear();if(ready&&refresh){c=art.getContext('2d');paint(studies[idx],raw,clock);prepareLayers()}
+ }
+ c=art.getContext('2d');dirty=true;wake()
+}
+function paint(s,p,t){
+ c.setTransform(c.canvas.width/1000,0,0,c.canvas.height/600,0,0);defaults();c.clearRect(0,0,1000,600);
+ c.save();s.draw(clamp(p),t);c.restore()
+}

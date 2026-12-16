@@ -1,0 +1,88 @@
+// 02 · The dome and the brass pull are separate pendulums.
+function lamp(p,t){
+ const on=thumb?1-p:heat,dark=1-on;
+ const swingAngle=thumb?0:swing,weight=thumb?0:chainX;
+ const L=173+(thumb?0:max(-9,cord)+press*4+bob);
+ const red=(x,y)=>color(x,y,dark);
+ group(500,0,()=>group(-500,0,()=>fade(on,()=>{
+  glow(500,353,349,'#ffca4fc6',.634);
+  glow(500,412,297,'#fff491b8',.6);
+  scope(()=>{
+   c.globalCompositeOperation='screen';
+   path('M257 324L101 592H903L743 324Z',vert(320,590,'#ffbc3134','#ffe38300'));
+   const r=rnd(3772);
+   for(let i=0;i<25;i++){
+    const x=248+r()*490+8*sin(t*.47+i),y=370+((r()*193+t*14)%193);
+    fade(max(0,sin((y-362)/205*PI))*.57,()=>dot(x,y,.44+r()*.95,'#fffcdf'))
+   }
+  })
+ })),swingAngle);
+ 
+ group(500,0,()=>{
+  group(-500,0,()=>{
+   rect(493,-5,14,66,horiz(493,507,'#181314','#41363a','#130e12','#281f20'));
+   for(let i=0;i<16;i++)line(494,4*i,506,4*i-5,'#ffffff14',1.55);
+   const y=288,x=648;
+   const bow=thumb?0:flex;
+   // The pull moves along a curved chain, with length conserved through its swing.
+   const vlen=sqrt(max(1,L*L-weight*weight-4.5*bow*bow));
+   const chain=u=>[x+weight*u-bow*sin(PI*u),y+vlen*u];
+   const [bx,by]=chain(1);
+   lit('shade',217,23,566,414,dark);
+   // Stippled vitreous enamel, rolled lip and high strip reflections.
+   const shift=hoverX*37-210*swingAngle;
+   scope(()=>{
+    const dome=new Path2D('M239 295C251 175 363 100 498 100C627 100 747 176 761 295Q510 231 239 295');
+    c.clip(dome);
+    stamp('orangePeel',236,98,528,201,()=>{
+     const r=rnd(912);
+     for(let j=0;j<5700;j++)dot(237+r()*527,100+r()*196,.17+r()*.5,j%2?'#ffc99526':'#3a08081e')
+    });
+    group(shift,0,()=>{
+     path('M262 240Q304 137 476 102Q355 134 310 229Z',vert(122,237,'#ffead638','#ffedd800'));
+     path('M528 106Q665 128 724 233L714 234Q669 150 528 106',vert(108,237,'#fff1e000','#fff5d421','#fff0'));
+     glow(668,178,54,'#fff9f647',.34)
+    })
+   });
+   path('M232 313C265 256 732 252 771 310',null,grad(263,279,736,274,'#ffe7b638','#ffdb9a82','#ffdf9700','#ffffff49'),1.29);
+   for(let j=0;j<6;j++)line(485,54+j*3.1,515,53+j*3.1,horiz(485,515,'#37211c43','#ffdda76f','#0003'),.78);
+   scope(()=>{
+    dot(500,332,81.4);c.clip();c.clip(new Path2D("M405 283Q501 276 595 283V422H405Z"));rect(412,278,176,136,vert(278,414,'#2615274b','#0000','#ffedd913'));
+    group(500,332,()=>{
+     fade(.96,()=>dot(0,0,82,rad(-12,7,91,'#fff6da00',[.74,'#f0fcff00'],'#adceff39')));
+     const warmth=pow(on,.59);
+     fade(warmth,()=>{
+      glow(0,12,68,'#ffad3b7a',.77);
+      glow(0,10,54,'#fff4b4de',.64);
+      path('M-25 -9L-16 17Q-10 10 -4 17Q1 11 7 17Q13 11 18 17L26 -9',null,'#fffff4bc',3.3);
+      glow(0,8,51,'#fffefde3',.58)
+     });
+     fade(.24+dark*.24,()=>path('M-67 -12Q-72 35 -34 55Q-65 31 -62 -15Z',vert(-17,56,'#eaffff1a','#fff9de','#ffe9bc00')));
+     gloss(0,0,79,.32)
+    })
+   });
+   fade(on,()=>{
+    glow(500,346,161,'#ffbd3f72');glow(500,366,121,'#fff8c0b6');
+    glow(500,350,85,'#fffefac2')
+   });
+   fade(.3*abs(hoverX),()=>glow(415+hoverX*53,198,89,'#ffddd2a8',.37));
+   oval(x,y+2,6,2.5,'#110700aa');box(x-3.8,y-1,7.6,9,1.5,metal(x-3.8,7.6));c.beginPath();c.moveTo(x,y+5);
+   for(let j=1;j<=32;j++)c.lineTo(...chain(j/32));stroke(red('985516','98674f'),1.65);
+   const cnt=L/6.25;
+   for(let j=1;j<cnt-.36;j++){
+    const [a,b]=chain(1-j/cnt);
+    dot(a,b+.72,2.89,'#29100e70');dot(a,b,2.79,rad(a-1,b-1,4,red('fffce3','fff3d6'),red('e6b355','a88065'),red('5f3414','512a29')))
+   }
+   group(bx,by,()=>{
+    box(-7,-6,14,19,4,metal(-7,14));
+    for(let i=0;i<4;i++)line(-6,-4+i*3,6,-4+i*3,'#462415a6',.86);
+    dot(0,22,19,rad(-7,15,30,red('fff7c5','fff3cb'),red('e7b75f','b5926a'),red('a36525','613931'),red('60300b','1e1123'),red('ffe598','d79870')));
+    oval(-7,13,4.8,2.4,'#ffffe7b0');oval(7,19,1.5,6.2,'#fff2cf70')
+    oval(0,22,18.2,18.2,null,vert(4,41,'#ffe9a787','#70251636','#31171981','#fbd8989d'),.91);
+    path('M-16 26Q-3 37 16 26',null,'#5215084a',.76);
+    path('M-16 28Q-3 39 16 28',null,'#ffd39861',.88)
+   },thumb?0:weightRoll)
+  })
+ },swingAngle)
+}
+

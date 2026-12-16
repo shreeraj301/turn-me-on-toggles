@@ -1,0 +1,68 @@
+'use strict';
+// All positions are measured in the same 1000 × 600 space in both views.
+// Order is editorial. Stable slugs carry state and build the links.
+// Each model owns its material list and response settings.
+const models = {
+ valley:{day:'f4f1e9',night:'101828',glow:'273d60',cast:'#fff5dd40',bounds:[500,300,796,351,175],gesture:'slide the sun',reverse:'slide the moon',distance:426,stiffness:12.8,damping:.78,throwTime:.071,tilt:1.6,assets:['valley','valleyN','rim','rimN','disc','discN'],scale:1.01,cursor:'ew-resize'},
+ lamp:{day:'f4e3cc',night:'161525',glow:'433047',cast:'#fff79cef',bounds:[500,292,556,522,108],grip:[648,408,115,250],gesture:'pull the cord',distance:99,stiffness:13.5,damping:.96,throwTime:0,tilt:0,assets:['shade','shadeN'],scale:1.15,cursor:'ns-resize'},
+ flap:{day:'f1e7df',night:'21181c',glow:'4b3034',cast:'#ffddc742',bounds:[500,300,834,280,34],grip:[500,300,766,122],gesture:'swipe the hinge',distance:166,stiffness:8.4,damping:.99,throwTime:.064,tilt:1.85,assets:['enamel','enamelN'],scale:.975,cursor:'ns-resize'},
+ jelly:{day:'def0ef',night:'041728',glow:'083a52',cast:'#48d8e937',bounds:[500,298,436,450,114],grip:[500,315,401,123],gesture:'drag up to fill',reverse:'drag down to drain',distance:-170,stiffness:8.4,damping:.79,throwTime:.084,tilt:1.25,assets:['crystal','crystalN'],scale:1.29,cursor:'ns-resize'},
+ lens:{day:'e1e2df',night:'101116',glow:'32323b',cast:'#efb46a39',bounds:[500,300,480,480,240],grip:[500,300,480,480],gesture:'turn the ring',distance:270,stiffness:8.2,damping:.86,throwTime:.062,tilt:3.2,assets:['optics'],scale:1.24,cursor:'grab'},
+ fan:{day:'f5eade',night:'191529',glow:'382e46',cast:'#ffcd9c54',bounds:[500,301,770,529,165],gesture:'sweep the fan',distance:347,stiffness:6.4,damping:.82,throwTime:.057,tilt:2.1,assets:['wood'],scale:1.055,cursor:'ew-resize'}
+};
+const catalog = [
+ {slug:'paper-valley',name:'Paper Valley',model:'valley',label:'Moonlight'},
+ {slug:'pull-cord',name:'Pull Cord',model:'lamp',label:'Light',invert:true},
+ {slug:'split-flap',name:'Split Flap',model:'flap',label:'Night',start:1},
+ {slug:'living-tide',name:'Living Tide',model:'jelly',label:'High tide',start:1},
+ {slug:'aperture',name:'Aperture',model:'lens',label:'Open iris',invert:true},
+ {slug:'moonfold',name:'Moonfold',model:'fan',label:'Moonlight'}
+];
+const $=q=>document.querySelector(q), motion=matchMedia('(prefers-reduced-motion: reduce)'),
+      gallery=$('#grid'),solo=$('#solo'),soloStage=$('#scene'),collection=$('#collection');
+const images=new Map(),active=new Set(),queue=new Map(),controllers=new Map(),residents=new Set(),resting=new Set();
+let selected=null,speed=1,clean=false,scheduled=0,nextTimer=0;
+const fonts=Promise.all([document.fonts.load('700 130px Sign'),document.fonts.load('15px Mono'),document.fonts.load('700 14px Sans')]);
+function acquire(k){
+ let a=images.get(k);
+ if(!a){
+  const im=new Image();im.src=files[k];
+  a={im,ready:im.decode(),refs:0};images.set(k,a)
+ }
+ a.refs++;return a;
+}
+function release(k){const a=images.get(k);if(a&&--a.refs===0)images.delete(k)}
+// One frame request per display tick. Idle surfaces have no callbacks. A visible
+// living surface can wake on its own clock without redrawing its neighbours.
+function schedule(){
+ if(scheduled||document.hidden)return;
+ if(nextTimer){clearTimeout(nextTimer);nextTimer=0}
+ let first=Infinity;
+ for(const due of queue.values())first=Math.min(first,due);
+ if(!Number.isFinite(first))return;
+ const ms=first-performance.now();
+ if(ms<13)scheduled=requestAnimationFrame(tick);
+ else nextTimer=setTimeout(()=>{nextTimer=0;schedule()},ms-9);
+}
+function tick(t){
+ scheduled=0;
+ if(document.hidden)return;
+ const now=performance.now();
+ const list=[...queue].filter(([,due])=>due<=now+6).sort((a,b)=>a[1]-b[1]);
+ for(const [job] of list){
+  if(!queue.delete(job))continue;
+  job(t)
+ }
+ schedule()
+}
+function boot(item){
+ const {tile,stage,art,sw,s,grip}=item;
+ const kind=s.model,root=tile,parts={},thumb=false;
+ let disposed=false,visible=false,ready=false,dirty=true,clock=0,last=0,prevt=-1,
+ down=null,pos=item.value,goal=pos,hot=0,fx=0,fy=0,clickPending=false,early=null;
+ function wake(delay=0){
+  if(!disposed&&ready&&visible&&!document.hidden){
+   const due=delay?performance.now()+delay:0;
+   queue.set(frame,Math.min(queue.get(frame)??Infinity,due));schedule()
+  }
+ }

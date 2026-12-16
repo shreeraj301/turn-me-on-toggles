@@ -1,0 +1,377 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f8f5"><title>Turn Me On · Three brand directions</title><link rel="icon" href="data:,">
+<style>
+/*FONTS*/
+:root{--paper:#f8f8f5;--ink:#161615;--soft:#62625e;--line:#d5d5d0;--gut:clamp(18px,3.5vw,74px);--rh:clamp(72px,9vh,96px)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.45 DM,Arial,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+button,select{color:inherit;font:inherit;letter-spacing:inherit;border:none;background:none;padding:0;cursor:pointer}
+button{text-align:left}
+button,a,summary,select{touch-action:manipulation}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid #336ada;outline-offset:4px}
+button:hover{color:#60605a}
+[hidden]{display:none!important}
+svg,img{display:block}
+.logo{width:100%;height:auto;overflow:visible}
+.mini{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mini svg{width:100%;height:100%}
+.mini.C{background:#e2ff19;border-radius:23%;padding:5%}
+.mini.C svg{width:84%}
+.mini.A svg{width:99%}
+.mini.B svg{width:95%}
+.logo .useInk,.mini .useInk{filter:url(#ink)}
+.logo .useRed,.mini .useRed{filter:url(#red)}
+.night .logo .useRed,.night .mini .useRed{filter:url(#coral)}
+.night .logo .useInk,.night .mini .useInk{filter:url(#ivory)}
+.night .logo .useBlue,.night .mini .useBlue{filter:url(#periwinkle)}
+.night .logo .useTMO{filter:url(#citron)}
+.mono .logo use,.mono .mini use{filter:url(#ink)}
+.mono.night .logo use,.mono.night .mini use{filter:url(#ivory)}
+.mono .mini.C{background:none}
+.mono .mini.C svg{width:100%}
+main,.mast,footer{max-width:1910px;margin:auto;padding-inline:var(--gut)}
+.mast{height:var(--rh);display:flex;align-items:center;justify-content:space-between}
+.mast .home{display:flex;align-items:center;gap:15px;font-size:17px}
+.home b{font-size:21px;letter-spacing:-.045em}
+.home .slash{font:18px Code;color:#a5a59d}
+.home span:last-child{color:var(--soft)}
+.nav{display:flex;gap:clamp(18px,2.7vw,50px);font-size:15px}
+.nav button{position:relative;color:var(--soft);line-height:40px}
+.nav button[aria-pressed=true],.nav button:hover{color:var(--ink)}
+.nav button[aria-pressed=true]:after{content:'';height:2px;background:currentColor;position:absolute;bottom:2px;left:0;right:0}
+section{border-top:1px solid var(--line)}
+.fine{font:400 11px/1.35 Code,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--soft)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,34px)}
+.choice{min-width:0;display:flex;flex-direction:column;align-items:stretch;color:inherit;padding-bottom:25px}
+.choice:hover{color:inherit}
+.choice .tag{gap:8px;display:flex;align-items:center;font-size:clamp(19px,1.7vw,32px);line-height:1.1;letter-spacing:-.04em;margin-block:clamp(20px,2.8vh,36px) 0}
+.initial{font:400 13px Code;letter-spacing:0;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none;color:#fff}
+.A .initial,.initial.A{background:#d92714}
+.B .initial,.initial.B{background:#1643e8}
+.C .initial,.initial.C{background:#dffc16;color:#141414}
+.tag .initial{margin-right:3px}
+.tag svg{margin-left:auto;transition:transform .24s}
+.choice:hover .tag svg{transform:translate(2px,-2px)}
+.specimen{display:flex;align-items:center;justify-content:center;height:clamp(134px,12.2vw,244px)}
+.sig{display:block;width:85%}
+.B .sig{width:84%}
+.C .sig{width:56%}
+.choice .photo{overflow:hidden;display:block;aspect-ratio:3/2;width:100%}
+.photo img,.shot img{width:100%;height:100%;object-fit:cover}
+.choice .photo img{transition:transform .55s cubic-bezier(.2,.7,.3,1)}
+.choice:hover .photo img{transform:scale(1.023)}
+.choice .fine{margin:22px 0 9px}
+.bodycopy{color:#3e3e3b;letter-spacing:-.023em;font:400 clamp(15px,1.19vw,21px)/1.45 DM,sans-serif;max-width:43ch;text-wrap:pretty}
+.rec{border-block:1px solid var(--line);display:flex;gap:20px;align-items:center;padding:clamp(20px,3vh,35px) 0}
+.rec strong{font-size:clamp(19px,1.6vw,26px);letter-spacing:-.046em;white-space:nowrap;font-weight:400}
+.rec p{font-size:clamp(15px,1.1vw,19px);max-width:68ch;color:#484845}
+.cta{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;background:var(--ink);border-radius:40px;color:#fff;white-space:nowrap;padding:14px 22px;font-size:15px;line-height:18px;flex:none}
+.cta:hover{background:#363635;color:#fff}
+.rec .cta{margin-left:auto}
+footer{display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--soft);font-size:13px;padding-block:22px 30px}
+footer button{border-bottom:1px solid #bbb;flex:none}
+footer button:hover{text-decoration:underline}
+.strip{display:flex;align-items:center;flex-wrap:wrap;min-height:78px;padding:15px 0;gap:14px 20px}
+.strip h2{font-size:22px;letter-spacing:-.045em;font-weight:400}
+.spacer{flex:1}
+.pills{display:inline-flex;align-items:center;background:#e9e9e5;padding:4px;border-radius:24px;flex:none;color:#454542;font:400 14px/1.15 DM;letter-spacing:-.025em}
+.pills button{min-width:39px;text-align:center;padding:10px 15px;border-radius:30px;line-height:1;white-space:nowrap}
+.pills button[aria-pressed=true]{color:white;background:#1c1c1a}
+.pills button:hover:not([aria-pressed=true]){background:#dfdfd9;color:var(--ink)}
+.textlink{display:flex;align-items:center;gap:9px;font-size:15px;line-height:36px}
+#detail .pills{margin:auto}
+.solo{display:grid;grid-template-columns:1fr 1.16fr;gap:4vw;border-top:1px solid var(--line);align-items:center;padding:clamp(28px,3.2vw,62px) 0}
+.shot{display:block;transition:opacity .2s;cursor:zoom-in;aspect-ratio:3/2;width:100%}
+.shot:hover{opacity:.96}
+.solo h2{font-size:clamp(28px,2.7vw,55px);letter-spacing:-.05em;font-weight:400;line-height:1.05;margin:7px 0 16px}
+.solo .specimen{height:clamp(125px,12vw,250px);justify-content:flex-start}
+.solo .bodycopy{max-width:51ch}
+.swatches{display:flex;gap:18px;margin-top:26px}
+.swatches span{display:flex;align-items:center;gap:7px}
+.swatches i{height:22px;width:22px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+.ideas{border-block:1px solid var(--line);padding-block:26px 30px;gap:4vw}
+.ideas p{margin-top:9px;font-size:clamp(15px,1.1vw,19px);max-width:45ch}
+.ideas h3,.sizes h3{font-size:18px;font-weight:400}
+#lightbox{border:none;background:none;padding:0;margin:auto;max-width:96vw;max-height:95vh}
+#lightbox img{max-width:min(95vw,146vh);max-height:91vh;width:auto;height:auto;cursor:zoom-out}
+dialog::backdrop{background:#101010dc}
+#notes{width:min(94vw,700px);padding:30px;border:0;background:var(--paper);color:var(--ink);max-height:85vh}
+#notes .row{margin-bottom:24px}
+#notes h2{font-weight:400;letter-spacing:-.04em}
+#notes p{margin-bottom:15px}
+#notes h3{margin:24px 0 12px;font-size:14px}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 Code,monospace}
+@media(max-width:1050px){
+  .rec{gap:20px}.choice .tag{font-size:20px}.rec .cta{gap:12px}.swatches{gap:12px}.swatches .fine{font-size:10px}
+  .solo{gap:3vw}.ideas{gap:25px}.strip{gap:10px 14px}
+}
+@media(max-width:760px){
+  .mast{height:auto;flex-direction:column;gap:10px;padding-block:20px 6px;align-items:stretch}
+  .mast .home{gap:10px;font-size:15px}
+  .nav{justify-content:space-between;gap:8px;font-size:14px}
+  .grid{grid-template-columns:1fr;gap:0}
+  .choice+.choice{border-top:1px solid var(--line)}
+  .choice .tag{font-size:24px}
+  .choice .fine{margin-top:18px}
+  .specimen{height:clamp(132px,35vw,220px)}
+  .bodycopy{font-size:17px;max-width:56ch}
+  .rec{display:grid;gap:10px}
+  .rec .cta{margin:8px auto 0 0;gap:20px}
+  .rec strong{font-size:24px}
+  footer{flex-direction:column-reverse;align-items:start;font-size:13px}
+  .solo{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding-top:20px}
+  .solo .specimen{height:clamp(134px,33vw,220px)}
+  .ideas{gap:20px}.ideas p{font-size:16px;margin-top:5px}
+  .pills button{padding:10px 12px;min-width:36px}
+  .strip .cta{gap:12px;padding:13px 16px;font-size:14px}
+  #detail .strip{justify-content:space-between}
+  #detail .pills{order:4;margin:0;width:100%;display:flex}
+  #detail .pills button{flex:1}
+  .textlink{font-size:14px}
+}
+</style>
+<style>
+.studio{background:#e7e7e3;padding:22px;display:grid;place-items:center}
+.artboard{width:min(100%,max(730px,calc((100svh - 286px)*1.6)));aspect-ratio:1.6;container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;box-shadow:0 1px 2px #0001;color:#201f1d}
+.artboard.phone{width:min(100%,max(316px,calc((100svh - 260px)*.513)));aspect-ratio:390/760}
+.artboard.night{color:#fffbf3}
+.artboard .wall{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.al, .ar,.bl,.br,.side{position:absolute;display:flex;align-items:center}
+.al{left:3.3%;top:7%;transform:translateY(-50%);width:11.11%}
+.al.C{width:7.3%}
+.ar{top:7%;right:3.3%;transform:translateY(-50%);gap:2.4cqw;font-size:1.2cqw}
+.ar svg{width:1.72cqw;height:auto}
+.bl,.br{bottom:7%;transform:translateY(50%);line-height:1}
+.bl{left:3.3%;font-size:2.4cqw;letter-spacing:-.045em}
+.bl[data-i="0"]{font-family:Valley}
+.bl[data-i="1"]{font-family:Cord;font-size:2.24cqw}
+.bl[data-i="2"]{font-family:Flap;letter-spacing:.015em;text-transform:uppercase}
+.bl[data-i="3"]{font-family:Tide;font-size:2.8cqw;letter-spacing:-.025em}
+.bl[data-i="4"]{font-family:Code;font-size:1.98cqw;letter-spacing:-.065em}
+.bl[data-i="5"]{font-family:Moon;letter-spacing:-.05em}
+.br{right:3.3%;font-size:1.35cqw;font-weight:700}
+.side{top:50%;transform:translateY(-50%);left:3.3%;width:4.25%;aspect-ratio:1}
+.side.right{left:auto;right:3.3%;transform:translateY(-50%) rotate(180deg)}
+.side svg{width:100%;height:100%}
+.phone .al,.phone .bl,.phone .side{left:5%}
+.phone .al{width:32%}
+.phone .al.C{width:22%}
+.phone .ar,.phone .br,.phone .right{right:5%;left:auto}
+.phone .al,.phone .ar{top:6%}
+.phone .bl,.phone .br{bottom:6%}
+.phone .ar{gap:5cqw;font-size:3.6cqw}
+.phone .ar svg{width:5cqw}
+.phone .br{font-size:4.4cqw}
+.phone .bl{font-size:6.9cqw}
+.phone .bl[data-i="4"]{font-size:5.9cqw}
+.phone .side{width:9%;left:2.3%}
+.phone .right{left:auto;right:2.3%}
+#stagebar{gap:12px}
+#stagebar select{border:1px solid #ccc;border-radius:25px;font-size:14px;padding:9px 16px;max-width:100%;outline-offset:1px}
+#stagebar label{display:flex;align-items:center;font-size:14px;gap:5px}
+input[type=checkbox]{accent-color:var(--ink);cursor:pointer;min-width:16px;height:16px}
+#proof .hint,.sizeintro{color:var(--soft);font-size:14px;padding-block:14px;line-height:1.6}
+#proof .hint{border-bottom:1px solid var(--line)}
+#sizes .grid{gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.sizes{background:var(--paper);overflow:hidden}
+.sizes h3{display:flex;align-items:center;gap:10px;padding:20px 20px;font-size:21px;letter-spacing:-.04em}
+.demo{min-height:100px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px}
+.demo.night{background:#16171a;color:white}
+.demo.night .fine{color:#d3d3d3}
+.demo .fine,.favBlock .fine{font-size:10.5px}
+.sample{width:160px;display:flex;align-items:center;justify-content:center}
+.sample.C{width:105px}
+.demo.phoneSample{background:#eeeee9}
+.phoneSample .sample{width:125px}
+.phoneSample .sample.C{width:86px}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+.pair .demo{height:104px}
+.pair .sample{width:clamp(96px,10vw,156px)}
+.pair .sample.C{width:clamp(75px,7vw,98px)}
+.favBlock{display:flex;align-items:baseline;justify-content:center;gap:15%;padding-block:22px;border-bottom:1px solid var(--line)}
+.favBlock .unit{display:flex;gap:10px;align-items:center;flex-direction:column}
+.favBlock .tall{height:52px;display:flex;align-items:center}
+.reading{padding:22px;font-size:16px;text-wrap:pretty;color:#40403e;max-width:50ch;min-height:120px}
+.sizes .textlink{margin:0 22px 20px;width:calc(100% - 44px);border-top:1px solid var(--line);padding-top:10px;justify-content:space-between}
+#sizes .strip{justify-content:space-between}
+#sizes .sizeintro{padding:0;max-width:65ch}
+@media(max-width:1000px){#stagebar .spacer{display:none}.studio{padding:14px}#stagebar{justify-content:center}.reading{min-height:145px}}
+@media(max-width:760px){.studio{padding:10px 0;background:#ebebe8}.studio:has(.artboard.phone){padding-inline:15px}#stagebar{gap:10px}#proof .hint,.sizeintro{font-size:13px}.reading{min-height:0}.sizes h3{padding-left:0}.pair .sample{width:110px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;pointer-events:none;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<image id="logoA" href="art/A.png" width="2172" height="724"/>
+<image id="logoB" href="art/B.png" width="2172" height="724"/>
+<image id="logoC" href="art/C.png" width="2042" height="770"/>
+<clipPath id="turn"><rect x="10" y="175" width="934" height="380"/></clipPath>
+<clipPath id="me"><rect x="944" y="175" width="582" height="380"/></clipPath>
+<clipPath id="on"><rect x="1526" y="175" width="630" height="380"/></clipPath>
+<clipPath id="redO"><path d="M1528 177H1904V343L1884 406L1823 496L1800 545H1528Z"/></clipPath>
+<clipPath id="stampO"><rect x="1155" y="139" width="880" height="565" rx="280"/></clipPath>
+<filter id="ink" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .055  0 0 0 0 .055  0 0 0 0 .051  0 0 0 1 0"/></filter>
+<filter id="red" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .91  0 0 0 0 .13  0 0 0 0 .06  0 0 0 1 0"/></filter>
+<filter id="ivory" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 .985  0 0 0 0 .95  0 0 0 1 0"/></filter>
+<filter id="coral" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 .40  0 0 0 0 .302  0 0 0 1 0"/></filter>
+<filter id="periwinkle" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 -.6 0 1  0 0 -.378 0 .985  0 0 .05 0 .95  0 0 0 1 0"/></filter>
+<filter id="citron" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .88  0 0 0 0 1  0 0 0 0 .10  0 0 0 1 0"/></filter>
+</defs></svg>
+<header class="mast">
+<button class="home" data-view="compare"><b>Turn Me On</b><span class="slash">/</span><span>Identity review</span></button>
+<nav class="nav" aria-label="Review views"><button data-view="compare">Overview</button><button data-view="proof">On screen</button><button data-view="sizes">Small sizes</button></nav>
+</header>
+<main>
+<h1 hidden>Three brand directions for Turn Me On</h1>
+<section id="compare" aria-label="Compare the three directions">
+<div class="grid" id="cards"></div>
+<div class="rec"><strong>My pick is A.</strong><p>It says the full name, then lets you discover the switch inside the word “On.” That little second look feels right for a collection built around curiosity.</p><button data-view="proof" class="cta">Compare on screen <span class="forward"></span></button></div>
+</section>
+<section id="detail" hidden aria-label="Direction details">
+<div class="strip"><button class="textlink" data-view="compare">← &nbsp;Overview</button><div class="pick"></div><button class="cta" data-view="proof">See on screen <span class="forward"></span></button></div>
+<div id="solo"></div>
+</section>
+<section id="proof" hidden aria-label="Static homepage studies">
+<div class="strip" id="stagebar">
+<div class="pick"></div>
+<div class="spacer"></div>
+<select id="piece" aria-label="Toggle artwork"></select>
+<div class="pills" role="group" aria-label="Artwork state"><button data-mode="0">Light</button><button data-mode="1">Dark</button></div>
+<div class="pills" role="group" aria-label="Screen size"><button data-size="d">Desktop</button><button data-size="p">Phone</button></div>
+<label><input id="mono" type="checkbox">One colour</label>
+</div>
+<div class="studio"><div class="artboard" role="img"></div></div>
+<p class="hint">Use A, B or C to swap identities. The arrow keys change the artwork. These stills show the proposed header over the original toggles. The title fonts are provisional.</p>
+</section>
+<section id="sizes" hidden aria-label="Header and favicon size comparison">
+<div class="strip"><h2>At actual size</h2><span class="sizeintro">View at 100% browser zoom. The header samples use the same available space for all three marks.</span></div>
+<div class="grid" id="samples"></div>
+</section>
+</main>
+<footer><span id="tips">Open any direction to see its colours, motion idea and trade-off.</span><button id="notesBtn">Design notes &amp; credits</button></footer>
+<dialog id="lightbox"><button aria-label="Close image"><img alt=""></button></dialog>
+<dialog id="notes"><div class="row"><h2>Design notes</h2><button id="closeNotes">Close ×</button></div>
+<p>Three concepts for <b>Turn Me On</b>. The name stays the same whichever direction you choose. The objects are imagined applications of each identity.</p>
+<p>The built-in image generator created the marks and object studies. The on-screen studies use stills from the six original toggles. Spacing and colour have been adjusted for comparison. The marks are raster concepts, with vector drawing and final spacing reserved for the chosen direction.</p>
+<p>All samples are offline. The proposed layout uses a 160 × 32 px desktop logo area and a 125 × 25 px phone area. The monogram uses less width to match the other marks in height.</p>
+<h3>Generation prompts</h3>
+<!--PROMPTS-->
+<h3>Type licences</h3>
+<!--LICENSES-->
+</dialog>
+<script>
+const pics=/*PHOTOS*/{};
+const content={
+ A:{name:"The Wink",label:"Editorial lettering",line:"The italic “On” hides a tiny switch. You read the name first and spot the joke a moment later.",
+ alt:"A letterpress book with a sliding paper sun and a vermilion cloth spine.",lead:"A book you can play with",about:"The round terminals and leaning red “On” give the name its own voice. The paper slider book takes its cue from Paper Valley, where turning a page feels much like moving the sun.",
+ font:"Pair the custom serif with a quiet sans serif such as DM Sans. Keep the red on “On” and let each toggle have its own title.",
+ move:"The bead inside the O could follow the switch from left to right. The rest of the lettering stays still.",
+ trade:"The gap between the bead and the O gets tight at 16 px. Give the favicon more breathing room in the final drawing.",
+ read:"The red O makes a natural icon. At 16 px the small gap around the bead needs widening.",swatches:["#E8210F","#161411","#F7F0DF"]},
+ B:{name:"The Lever",label:"Mechanical symbol",line:"A blue lever sits beside a plainspoken wordmark. It looks like a control you could reach out and flip.",
+ alt:"A brushed aluminium instrument with a single blue toggle lever and the Turn Me On logo.",lead:"A switch for the desk",about:"A ball-ended lever rises from a black socket. It gives the collection a familiar physical gesture and lets the individual toggles supply the colour and detail.",
+ font:"Use a compact grotesk for the wordmark and Space Grotesk for short labels. Save the blue for the handle.",
+ move:"Pivot the handle around its socket with a short, firm stop at either end. The base and type stay put.",
+ trade:"The symbol survives on its own, but the wordmark carries less of the joke. The lever can also suggest a joystick.",
+ read:"The lever is the easiest symbol to recognise on a small tab. The handle needs a lighter blue over dark artwork.",swatches:["#1046EB","#121315","#E6E8ED"]},
+ C:{name:"The Stamp",label:"TMO monogram",line:"Three letters share one chunky silhouette. The last letter doubles as a slider, like the one on the key fob.",
+ alt:"Acid yellow rubber key fob with a black TMO monogram and a sliding button in the O.",lead:"A pocket-sized signature",about:"The T and M share a single top edge. The switch completes the O. The compact silhouette leaves more room around the art, even on a narrow phone.",
+ font:"Pair the rounded mark with a practical monospaced face such as DM Mono. Use acid yellow on dark surfaces and plain black on pale ones.",
+ move:"Let the dot press into the O, travel across its slot, then spring back to the surface like a rubber button.",
+ trade:"The initials save space but a first-time visitor may never learn the name. The full name matters most when sharing the collection.",
+ read:"The full TMO gets too dense in a tab. The O alone is clear, though it loses the initials that make this mark distinctive.",swatches:["#E1FF19","#10110E","#D2D5CF"]}
+};
+const names=['Paper Valley','Pull Cord','Split Flap','Living Tide','Aperture','Moonfold'];
+const keys=Object.keys(content), $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const arrow='<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+const oblique='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M4 18 18 4M5 4h13v13"/></svg>';
+const paths={
+ A:['21 187 2205 352','<use class="useInk" href="#logoA" clip-path="url(#turn)"/><use class="useInk" x="0" href="#logoA" clip-path="url(#me)" transform="translate(48,0)"/><use class="useRed" href="#logoA" clip-path="url(#on)" transform="translate(77,0)"/>'],
+ B:['58 158 2060 411','<use class="useBlue" href="#logoB"/>'],
+ C:['11 132 2022 580','<use class="useTMO" href="#logoC"/>'],
+ a:['1528 183 382 360','<use class="useRed" href="#logoA" clip-path="url(#redO)"/>'],
+ b:['56 155 405 418','<use class="useBlue" href="#logoB"/>'],
+ c:['1150 132 885 580','<use href="#logoC" clip-path="url(#stampO)"/>']};
+function mark(k){
+ const [vb,ink]=paths[k];return '<svg role="img" aria-label="'+(k.toLowerCase()===k?'Icon':(k==='C'?'TMO':'Turn Me On'))+'" class="logo" viewBox="'+vb+'">'+ink+'</svg>'
+}
+function fav(k,size){return '<span class="mini '+k+'" style="width:'+size+'px;height:'+size+'px;padding:0">'+mark(k.toLowerCase())+'</span>'}
+function sig(k){return '<span class="specimen"><span class="sig">'+mark(k)+'</span></span>'}
+function icon(k){return '<span class="initial '+k+'">'+k+'</span>'}
+function img(k){return '<img src="'+pics[k+'-photo']+'" alt="'+content[k].alt+'">'}
+function sample(k){return '<div class="sample '+k+'">'+mark(k)+'</div>'}
+function markPanel(k){let d=content[k];return '<button class="choice '+k+'" data-open="'+k+'"><span class="tag">'+icon(k)+d.name+oblique+'</span>'+sig(k)+'<span class="photo">'+img(k)+'</span><span class="fine">'+d.label+'</span><span class="bodycopy">'+d.line+'</span></button>'}
+function proofPanel(k){
+ let d=content[k],s=sample(k);
+ return '<article class="sizes"><h3>'+icon(k)+d.name+'</h3><div class="demo">'+s+'<span class="fine">Desktop</span></div><div class="demo night">'+s+'<span class="fine">Reversed</span></div><div class="demo phoneSample">'+s+'<span class="fine">Phone</span></div><div class="pair"><div class="demo mono">'+s+'</div><div class="demo mono night">'+s+'</div></div><div class="favBlock">'+[16,32,48].map(n=>'<div class="unit"><div class="tall">'+fav(k,n)+'</div><span class="fine">'+n+' px</span></div>').join('')+'</div><p class="reading">'+d.read+'</p><button data-test="'+k+'" class="textlink">See on screen'+arrow+'</button></article>'
+}
+let view='compare',key='A',i=0,mode=0,size='d';
+$('#cards').innerHTML=keys.map(markPanel).join('');
+$('#samples').innerHTML=keys.map(proofPanel).join('');
+$('#piece').innerHTML=names.map((s,j)=>'<option value="'+j+'">'+s+'</option>').join('');
+$$('.pick').forEach(p=>p.outerHTML='<div class="pills" role="group" aria-label="Brand direction">'+keys.map(k=>'<button data-pick="'+k+'" aria-label="'+k+' '+content[k].name+'">'+k+'</button>').join('')+'</div>');
+$$('.forward').forEach(p=>p.innerHTML=arrow);
+function solo(){
+ let d=content[key];
+ $('#solo').innerHTML='<div class="solo"><div class="'+key+'"><div class="fine">'+key+' &nbsp;/&nbsp; '+d.name+'</div>'+sig(key)+'<h2>'+d.lead+'</h2><p class="bodycopy">'+d.about+'</p><div class="swatches">'+d.swatches.map(c=>'<span class="fine"><i style="background:'+c+'"></i>'+c+'</span>').join('')+'</div></div><button id="expand" class="shot" aria-label="Enlarge '+d.name+' image">'+img(key)+'</button></div><div class="grid ideas">'+[['Type &amp; colour',d.font],['Motion idea',d.move],['Trade-off',d.trade]].map(s=>'<div><h3 class="fine">'+s[0]+'</h3><p>'+s[1]+'</p></div>').join('')+'</div>';
+ $('#expand').onclick=()=>{let im=$('#lightbox img');im.src=pics[key+'-photo'];im.alt=d.alt;$('#lightbox').showModal()}
+}
+const side='<svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="currentColor"><circle opacity=".47" cx="30" cy="30" r="29.3" stroke-width="1.05"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.68" d="M39 30H21m8-8-8 8 8 8"/></svg>';
+const corner='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M3 9V4Q3 3 4 3H9M15 3H20Q21 3 21 4V9M21 15V20Q21 21 20 21H15M9 21H4Q3 21 3 20V15"/></svg>';
+function proof(){
+ let a=$('.artboard'),phone=size==='p',name=names[i];
+ a.setAttribute('aria-label',content[key].name+' in the top left of '+name+' in '+(mode?'dark':'light')+' state, '+(phone?'phone':'desktop')+' concept');
+ a.className='artboard '+(mode?'night ':'')+(phone?'phone ':'')+($('#mono').checked?'mono':'');
+ if(a.dataset.pic!==size+i+mode){
+ a.dataset.pic=size+i+mode;
+ a.innerHTML='<img class="wall" alt="" src="'+pics[size+i+mode]+'"><div class="al"></div><div class="ar">All toggles '+corner+'</div><div class="side">'+side+'</div><div class="side right">'+side+'</div><div class="bl" data-i="'+i+'">'+name+'</div><div class="br">1×</div>'
+ }
+ let logo=a.querySelector('.al');
+ logo.className='al '+key;logo.innerHTML=mark(key);
+ $('#piece').value=String(i)
+}
+function select(group,val){$$('[data-'+group+']').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('data-'+group)===String(val)))}
+function update(){
+ select('pick',key);select('size',size);select('mode',mode);
+ $$('.nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===(view==='detail'?'compare':view)));
+ $$('main>section').forEach(s=>s.hidden=view!==s.id);
+ if(view==='detail')solo();
+ if(view==='proof')proof();
+ $('#tips').textContent={compare:'Open any direction to see its colours, motion idea and trade-off.',detail:'Choose A, B or C to compare concepts. Open the photograph for a closer look.',proof:'Static brand study   /   '+key+'   ·   '+content[key].name+'   /   '+names[i],sizes:'The monochrome samples show each mark in both black and white.'}[view]
+}
+function go(p,k){view=p;key=k||key;update();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.view)go(d.view);
+ if(d.open)go('detail',d.open);
+ if(d.test)go('proof',d.test);
+ if(d.pick){key=d.pick;update()}
+ if(d.mode){mode=+d.mode;update()}
+ if(d.size){size=d.size;update()}
+});
+$('#piece').onchange=e=>{i=+e.target.value;update()};
+$('#mono').onchange=update;
+$('#notesBtn').onclick=()=>$('#notes').showModal();
+$('#closeNotes').onclick=()=>$('#notes').close();
+$('#lightbox').onclick=()=>$('#lightbox').close();
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('select')||$('dialog[open]'))return;
+ const k=e.key.toUpperCase();
+ if(keys.includes(k)){if(view==='proof'||view==='detail'){key=k;update()}else go('detail',k)}
+ if(e.key==='Escape'&&view!=='compare')go('compare');
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+ const s=e.key==='ArrowRight'?1:-1;
+ if(view==='proof')i=(i+6+s)%6;
+ if(view==='detail')key=keys[(keys.indexOf(key)+3+s)%3];
+ if(view==='detail'||view==='proof'){e.preventDefault();update()}
+ }
+});
+update();
+</script>
+</body></html>

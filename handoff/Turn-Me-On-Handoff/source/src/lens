@@ -1,0 +1,121 @@
+// 05 · The outermost ring moves independently of the lens barrel.
+function lens(p,t){
+ const pin=thumb?p:clamp(iris),a=raw*arcTravel;
+ const size=110*pow(2,-pin*4),exposure=(size/110)**2;
+ const k=1-pow(exposure,.382),f=(l,d)=>color(l,d,k);
+ plinth('barrel',261,65,478,480,240,k);
+ group(500,300,()=>{
+  // The texture of the milled band stays in studio light as the scale turns.
+  part('optics',-244,-244,488,488);
+  group(0,0,()=>{
+   stamp('scale',-244,-244,488,488,()=>{
+    scope(()=>{
+     c.beginPath();c.arc(0,0,240,0,TAU);c.arc(0,0,181,0,TAU,true);c.clip('evenodd');part('optics',-244,-244,488,488)
+    });
+    for(let i=0;i<13;i++)dot(0,0,209+i*.92,null,i%2?'#05071486':'#f2faff14',.65);
+    for(let i=0;i<200;i++){
+     const angle=i*TAU/200;
+     group(0,0,()=>{
+      line(-.4,-238,0,-226,'#050407bc',2.28);
+      line(1,-237,1.36,-226,'#e6eaff75',.89);
+      line(-1.65,-236,-1.43,-227,'#ffffff2d',.75)
+     },angle)
+    }
+    const stops=['1.4','2','2.8','4','5.6','8','11','16','22'];
+    for(let i=0;i<9;i++)group(0,0,()=>{
+     write(stops[i],.45,-200.2,'15px Mono,monospace','#050509');
+     write(stops[i],0,-201.6,'15px Mono,monospace',i%8===0?'#ffad53':'#f7f6e9');
+     line(0,-190,0,-184,'#eeeee8',1.9);
+     if(i<8){line(-12.8,-187,-12.5,-184,'#aaa79b',1.2);line(-25.6,-186,-25,-183,'#aaa79b',1.2)}
+    },-i*TAU/30);
+    for(let i=0;i<21;i++)group(0,0,()=>line(0,-203,0,-193,'#f5ddc299',i%5?1.1:2),.16+i*.05);
+    for(let [text,start,step] of [['HALFLIGHT',2.085,.077],['50 mm',2.875,.059],['1 : 1.4',-2.727,.062]]){
+     [...text].forEach((ch,j)=>group(0,0,()=>write(ch,0,-198,'700 13px Sans,sans-serif','#f3f1df'),start+j*step))
+    }
+    dot(198,0,5.2,'#be2814','#e27656',1.3);
+   })
+  },a);
+  stamp('thread',-172,-172,344,344,()=>{
+   for(let j=0;j<9;j++){
+    const r=145+j*1.36;
+    dot(0,0,r,null,grad(-r,-r,r,r,'#000208','#8a969863','#08060c','#a5987b46','#10101a'),.86)
+   }
+  });
+  scope(()=>{
+   c.beginPath();c.arc(0,0,238,0,TAU);c.arc(0,0,182,0,TAU,true);c.clip('evenodd');
+   const x=hoverX*90+34*cos(a);
+   rect(-241,-241,482,482,grad(x-184,-155,x+137,186,'#afbacc17','#fff0','#00001731','#fff0','#ffddb112'))
+  });
+  poly([-4.4,-166,4.4,-166,0,-175],'#ff892e');
+  dot(0,-158,2.7,'#ff6326');
+  scope(()=>{
+   dot(0,0,143);c.clip();
+   // The iris is the intersection of nine half-planes. A continuous
+   // underlay keeps the curved leaf seams opaque even at grazing angles.
+   const phi=pin*1.02-.26,d=TAU/9;
+   const pupil=new Path2D();
+   for(let j=0;j<9;j++){
+    const a=phi+j*d,x=size*cos(a),y=size*sin(a);
+    if(j===0)pupil.moveTo(x,y);else pupil.lineTo(x,y)
+   }
+   pupil.closePath();
+   dot(0,0,145,rad(-48,-69,185,'#454459','#171923','#090b17'));
+   const S=sin(d),C=cos(d),offset=.79+.26*pin;
+   const ex=170*cos(offset),ey=170*sin(offset),cx=size*.44+64,cy=65+14*pin;
+   for(let i=0;i<9;i++)group(0,0,()=>{
+    const A=new Path2D();
+    A.moveTo(size,0);A.lineTo(size*C,size*S);
+    A.quadraticCurveTo(cx*C-cy*S,cx*S+cy*C,ex*C-ey*S,ex*S+ey*C);
+    A.arc(0,0,170,d+offset,offset,true);A.quadraticCurveTo(cx,cy,size,0);A.closePath();
+    const light=(cos(d*i+phi+hoverX*.41+1.16)+1)/2;
+    fill(grad(size+26,-10,0,131,color('211e24','494750',light),color('090c16','292937',light),'#1e1c29','#060712'),A);
+    scope(()=>{
+     c.beginPath();c.moveTo(size,0);c.quadraticCurveTo(cx,cy,ex,ey);
+     stroke('#02020a65',6);stroke('#000009bf',2.1);
+     fade(.17+.31*light,()=>{
+      c.beginPath();c.moveTo(size-.55,1.5);c.quadraticCurveTo(cx-3,cy+2,ex-2,ey+2);
+      stroke('#bdcbd4',.84)
+     });
+     for(let l=0;l<4;l++){
+      c.beginPath();c.moveTo(size-l*1.7-5,5+l);c.quadraticCurveTo(cx-7-2*l,cy+6,ex-l,ey+7);
+      stroke('#d8d8e211',.51)
+     }
+    })
+   },phi+i*d);
+   fill(rad(-.22*size,-.28*size,size*1.4,f('fffcdf','d5fcff'),f('ffd587','6ab4ff'),f('e5772e','2451d3'),f('761620','092340')),pupil);
+   stroke(grad(-size,-size,size,size,'#fff3c4','#493852','#edc078','#80594c'),1,pupil);
+   scope(()=>{
+    c.globalCompositeOperation='lighter';
+    fade(.22+.5*exposure,()=>glow(0,0,145,f('f77418','1f2daa')));
+    const r=24+size*1.07;
+    fade(.43+.19*exposure,()=>glow(0,0,r,f('ffe794','407afb')));
+    for(let i=0;i<18;i++)group(0,0,()=>{
+     const w=.85+exposure*.92,l=49+size*.93;
+     fade(.29+.42*exposure,()=>poly([-w,0,0,-l,w,0],vert(0,-l,'#fffceab3','#fff2c000')))
+    },i*TAU/18+phi);
+    glow(0,0,113,f('ff964d','414ddb'),.011);
+    const refX=64-44*hoverX,refY=-63+40*hoverY;
+    for(const [u,r,F] of [[1.33,43,'#27d7f738'],[-1.23,44,'#8438df5e'],[-.94,13,'#f75e653b'],[1,8,'#9bceff4a'],[-.83,6,'#d2ffa783']]){
+     glow(refX*u,refY*u,r,F)
+    }
+   });
+   // Coated interfaces move by different parallax factors.
+   group(hoverX*10,hoverY*13,()=>{
+    for(let j=0;j<4;j++)dot(0,0,117+j*7.2,null,grad(-110,69,103,-86,'#5355af24','#8adcff00','#ac3cf937','#f2b8632f'),j===1?2:.86);
+    path('M-134 2Q-115 -129 13 -130C-66 -110 -71 -50 -134 2',grad(-119,-46,9,-114,'#3479ff4f','#6fc9ff0d','#ffad502b'));
+    path('M71 99Q110 81 111 32L102 31Q98 75 71 99',vert(29,92,'#b194ff09','#7662b550'))
+   });
+   stamp('glassNoise',-144,-144,288,288,()=>{const r=rnd(89);for(let i=0;i<250;i++)dot(r()*288-144,r()*288-144,r()*.65,'#e8ecfa2c')});
+   group(hoverX*18,hoverY*22,()=>{
+    path('M-132 -26Q-83 -152 54 -121Q-14 -103 -48 -41Q-97 -51 -132 -26',grad(-91,-111,-52,-40,'#b2e3fd55','#7175fd04'));
+    path('M-110 -68Q-80 -118 -17 -125',null,'#ffffff75',2.5);
+    path('M28 129Q102 116 119 36Q99 91 28 129','#b296ff95');
+    oval(-62,-69,17,10,'#ffddca29');dot(46,44,12,'#86bcff26');dot(71,78,7,'#bce6fa40');dot(-71,-70,5,'#fff9e947')
+   });
+   stamp('lensShadow',-153,-153,306,306,()=>{track(-143,-143,286,286,143,24,3,5,'#050319ec');dot(0,0,140,null,'#5b66af55',1.1)});
+   gloss(0,0,140,.23)
+  });
+  fade(.2*k,()=>dot(0,0,239,grad(-140,-220,100,171,'#2d4893','#02020a','#000008')))
+ },0,1-.008*press)
+}
+

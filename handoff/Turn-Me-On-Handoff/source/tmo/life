@@ -1,0 +1,54 @@
+ const draw=s.draw||({valley,lamp,flap,jelly,lens,fan})[kind];
+ function paint(){
+  c.setTransform(art.width/1000,0,0,art.height/600,0,0);defaults();c.clearRect(0,0,1000,600);
+  c.save();draw(clamp(raw),clock);c.restore()
+ }
+ function state(v){
+  goal=+v;item.value=goal;
+  item.describe();dirty=true;wake()
+ }
+ function size(){
+  if(!ready||disposed)return;
+  const w=stage.offsetWidth;if(!w)return;
+  const cap=(navigator.deviceMemory||8)<=4?1.58:2.18;
+  const target=min(cap,max(.35,w*max(1.15,window.devicePixelRatio||1)/1000));
+  const aim=round(1000*target);
+  if(art.width!==aim){
+   dpr=target;art.width=aim;art.height=round(600*dpr);
+   c=art.getContext('2d');cache.clear();dirty=true;prevt=-1
+  }
+  if(visible||!item.painted||dirty){frame(performance.now());item.painted=true}
+ }
+ function show(yes){
+  if(visible===yes)return;
+  visible=yes;last=0;
+  if(yes){active.add(item);dirty=true;wake()}
+  else{
+   active.delete(item);cancelGrip();hot=fx=fy=0;queue.delete(frame)
+  }
+ }
+ function blur(){
+  early=null;cancelGrip();hot=fx=fy=last=0;dirty=true;wake()
+ }
+ function dispose(){
+  show(false);disposed=true;queue.delete(frame);cache.clear();
+  for(const k of s.assets)release(k);
+  sw.removeEventListener('pointerdown',startGrip);
+  sw.removeEventListener('pointermove',moveHand);
+  sw.onpointerup=sw.onpointercancel=sw.onlostpointercapture=sw.onpointerleave=sw.onpointerenter=sw.onclick=null;
+  art.width=art.height=field.width=field.height=1;
+  art.style.transform='';item.painted=false;wall=[];item.fallback()
+ }
+ raw=pos;resetBodies(pos);
+ const waits=s.assets.map(k=>{const a=acquire(k);parts[k]=a.im;return a.ready});
+ Promise.all([...waits,fonts]).then(()=>{
+  if(disposed)return;
+  delete tile.dataset.error;sw.removeAttribute("title");field.width=640;field.height=424;ready=true;size();
+  if(clickPending){clickPending=false;toggle()}
+ }).catch(e=>{
+  if(disposed)return;
+  queue.delete(frame);ready=false;console.error(s.name,e);
+  item.tile.dataset.error='true';sw.title='Click to reload '+s.name;sw.onclick=()=>{item.release();item.update()}
+ });
+ return {size,show,dispose,blur,cancelGrip,dragging:()=>!!down,pressButton:()=>ready?toggle():(clickPending=!clickPending),wake}
+}

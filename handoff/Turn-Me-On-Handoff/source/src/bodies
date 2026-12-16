@@ -1,0 +1,140 @@
+// Secondary bodies. Distances are in stage units, time in seconds.
+let swing=0,omega=0,chainX=0,chainV=0,dragX=0,dragY=0,releaseT=-9;
+let lean=0,leanV=0,waterTheta=0,fishX=0,fishV=0,fishY=0,fishW=0;
+let flex=0,flexV=0,heat=1,bob=0,bobV=0,weightRoll=0,rollV=0;
+let iris=0,cam=0,tassel=0,threadV=0,tail=0,tailV=0,bodyLight=0,water=0,waterV=0;
+const count=121,H=new Float32Array(count),V=new Float32Array(count),drops=[];
+const stream=new Float32Array(25),plume=new Float32Array(25);
+const leaves=Array.from({length:5},()=>({q:0,v:0,impact:0}));
+const gate=(p,i)=>clamp((p-i*.14)/.44);
+const response=(dt,rate)=>-Math.expm1(-dt*rate);
+const snap=(x,target,rate,h,eps=.0001)=>abs(x-target)<eps?target:mix(x,target,response(h,rate));
+function resetBodies(p=goal){
+ swing=omega=chainX=chainV=dragX=dragY=lean=leanV=waterTheta=fishX=fishV=fishY=fishW=0;
+ flex=flexV=bob=bobV=weightRoll=rollV=tassel=threadV=tail=tailV=waterV=0;
+ heat=1-p;fishY=-109*p;bodyLight=water=cam=iris=p;
+ for(let i=0;i<5;i++)Object.assign(leaves[i],{q:gate(p,i),v:0,impact:0});
+ releaseT=-9;H.fill(0);V.fill(0);drops.length=0;stream.fill(0);plume.fill(0)
+}
+const waveHeight=x=>{if(thumb)return 0;const u=clamp((x-300)/400)*(count-1),i=floor(u);return mix(H[i],H[min(count-1,i+1)],u-i)};
+function ripple(x,energy){
+ if(motion.matches)return;
+ const u=clamp((x-300)/400)*(count-1);
+ for(let j=0;j<count;j++){
+  const d=(j-u)*.51;V[j]=clamp(V[j]+energy*(Math.exp(-d*d/14)-.35*Math.exp(-d*d/115)),-530,530)
+ }
+}
+function meniscus(x){return 12*Math.exp(-max(0,197-abs(x-500))*.13)}
+function waterline(x,t,p,tilt){
+ return 315-169*p+waveHeight(x)-meniscus(x)+2.4*sin(t*1.22+x*.017)+1.72*sin(x*.046-t*1.95)+tilt*(x-500)
+}
+function splash(x,amt){
+ if(motion.matches||idx!==3)return;
+ ripple(x,amt*189);
+ for(let i=0;i<13*amt&&drops.length<36;i++){
+  const a=Math.random(),x0=clamp(x+57*(a-.5),322,678);
+  drops.push({x:x0,y:waterline(x0,clock,water,waterTheta)-1,vx:(a-.5)*179,vy:-(117+Math.random()*223)*amt-60*max(0,waterV),r:1+Math.random()*3.6,life:1.7})
+ }
+}
+function stepLamp(h){
+ const tgt=down?clamp(down.weight+dragX+swing*400,-130,130):0;
+ chainV+=((tgt-chainX)*(down?2050:93)-chainV*(down?81:4.53))*h;chainX+=chainV*h;
+ let force=down?-chainX*.00063+cord*.00021:0;
+ omega+=((force-swing)*56-omega*3.44+chainV*.00049)*h;swing=clamp(swing+omega*h,-.104,.104);
+ flexV+=((-chainV*.030+omega*11-flex)*187-flexV*9)*h;flex=clamp(flex+flexV*h,-26,26);
+ rollV+=((-chainX*.004+chainV*.00049-weightRoll)*136-rollV*5)*h;weightRoll+=rollV*h;
+ bobV+=(-694*bob-24*bobV)*h;bob+=bobV*h;
+ if(!down){
+  cordV+=(-412*cord-23*cordV)*h;cord+=cordV*h;
+  if(abs(cord)+abs(cordV)<.01)cord=cordV=0
+ }
+ const demand=down?(down.engaged?1-down.was:down.was):goal;
+ heat=snap(heat,1-demand,demand?8.5:14.2,h)
+}
+function stepLeaves(h){
+ for(let i=0;i<5;i++){
+  const l=leaves[i],a=gate(pos,i);
+  l.impact*=Math.exp(-h*28);
+  if(down){
+   // Keep the angle at pickup, then blend into the hand's track.
+   const grip=ramp(abs(pos-down.start),0,.125);
+   l.q=clamp(mix(down.cards[i]+a-gate(down.start,i),a,grip));l.v=0;continue
+  }
+  if(l.q===goal&&l.v===0&&a===goal)continue;
+  // Once the pawl clears the leaf, the last part of its fall is free.
+  // This prevents the last drum from creeping into the stop as the carrier slows.
+  const free=goal?ramp(a,.57,.78):ramp(a,.43,.22);
+  const target=mix(a,goal,free);
+  const load=(target-l.q)*820-(37-8*free)*l.v;
+  const gravity=23*sin(PI*l.q),drive=goal?gravity:-.57*gravity;
+  l.v+=(load+drive)*h;l.q+=l.v*h;
+  if(l.q>=1||l.q<=0){
+   l.q=clamp(l.q);l.impact=min(1,abs(l.v)/4);
+   l.v=abs(l.v)>.61?-l.v*.205:0
+  }
+  if(target===goal&&abs(goal-l.q)<.0006&&abs(l.v)<.04){l.q=goal;l.v=0}
+ }
+}
+function stepWater(h){
+ const change=pos-water;
+ waterV+=(change*1130-51*waterV)*h;water+=waterV*h;
+ const slope=(down?clamp((down.x+dragX-500)/195,-1,1):.33);
+ waterTheta=clamp(waterTheta*Math.exp(-h*3)-waterV*slope*h*.48,-.145,.145);
+ let mean=0;
+ for(let j=0;j<count;j++){
+  // Equal displacement at a rigid wall reflects the travelling pulse.
+  const l=H[j===0?1:j-1],r=H[j===count-1?count-2:j+1];
+  V[j]+=((l+r-2*H[j])*7630-H[j]*10.4-V[j]*2.92)*h;
+  mean+=V[j]
+ }
+ mean/=count;
+ for(let j=0;j<count;j++){
+  V[j]-=mean;H[j]=clamp(H[j]+V[j]*h,-33,33)
+ }
+ const pulse=sin(clock*2.21);
+ const fx=hoverX*61+26*sin(clock*.81)+waterTheta*110;
+ fishV+=((fx-fishX)*17-fishV*5.25)*h;fishX=clamp(fishX+fishV*h,-89,89);
+ const height=-109*water+5.5*pulse+waveHeight(500+fishX)*.2;
+ fishW+=((height-fishY)*60-13.2*fishW-27*max(0,pulse))*h;
+ fishY=clamp(fishY+fishW*h,-139,height+22);
+ bodyLight=snap(bodyLight,water,4.8,h);
+ stream[0]=clamp(-fishV*.30+waterTheta*113,-43,43);plume[0]=clamp(-fishW*.066,-24,24);
+ for(let j=24;j>0;j--){stream[j]+=h*35*(stream[j-1]-stream[j]);plume[j]+=h*31*(plume[j-1]-plume[j])}
+ for(let j=drops.length-1;j>=0;j--){
+  const a=drops[j];a.vy+=892*h;a.x+=a.vx*h;a.y+=a.vy*h;a.life-=h;
+  if(a.x<303||a.x>697){a.vx*=-.5;a.x=clamp(a.x,303,697)}
+  if(a.life<=0||a.y>waterline(a.x,clock,water,waterTheta)+1){ripple(a.x,14);drops.splice(j,1)}
+ }
+}
+function bodyTick(dt){
+ if(motion.matches)return;
+ const n=Math.ceil(dt*200)||1,h=dt/n;
+ for(let q=0;q<n;q++){
+  if(idx===1)stepLamp(h);
+  if(idx===2)stepLeaves(h);
+  if(idx===3)stepWater(h);
+  if(idx===4){
+   // Small clearance between the control ring and follower pin.
+   cam=clamp(cam,raw-.006,raw+.006);
+   if(!down||abs(8*raw-round(8*raw))<.027)cam=snap(cam,raw,39,h);
+   iris=snap(iris,clamp(cam),down?88:53,h);
+  }
+  if(idx===5){
+   leanV+=((clamp(velocity,-2,2)*.053-lean)*117-leanV*8.8)*h;lean+=leanV*h;
+   threadV+=((-lean*2.45-velocity*.056-tassel)*61-threadV*4.1)*h;
+   tassel=clamp(tassel+threadV*h,-.64,.64);
+   tailV+=((tassel-tail)*117-tailV*6.1)*h;tail+=tailV*h
+  }
+ }
+}
+function bodiesMoving(){
+ switch(idx){
+ case 1:return abs(omega)+abs(swing)+.002*(abs(chainX)+abs(chainV)+abs(flex)+abs(flexV)+abs(bob)+abs(bobV))+abs(weightRoll)+abs(rollV)+abs(heat-(1-goal))>.00045;
+ case 2:return leaves.some(l=>abs(l.q-goal)+abs(l.v)+l.impact>.0001);
+ case 3:return abs(waterV)+abs(water-pos)>.002||drops.length>0||abs(waterTheta)>.001||V.some(x=>abs(x)>.7);
+ case 4:return abs(iris-raw)>.0001;
+ case 5:return abs(leanV)+abs(lean)+abs(tassel)+abs(threadV)+abs(tail)+abs(tailV)>.0005;
+ default:return false
+ }
+}
+

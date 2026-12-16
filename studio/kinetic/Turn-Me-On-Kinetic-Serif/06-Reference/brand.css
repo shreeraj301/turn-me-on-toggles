@@ -1,0 +1,14 @@
+:root{
+  --tmo-ink: #100F0E;
+  --tmo-red: #EF190E;
+  --tmo-paper: #F8F4EB;
+  --tmo-pearl: #FFFAF1;
+  --tmo-coral: #FF6955;
+  --tmo-black: #000000;
+  --tmo-white: #FFFFFF;
+  --tmo-ink-on-light:var(--tmo-ink);
+  --tmo-ink-on-dark:var(--tmo-pearl);
+  --tmo-time:220ms;
+  --tmo-easing:cubic-bezier(.2,.75,.25,1);
+}
+@media(prefers-reduced-motion:reduce){:root{--tmo-time:0ms}}
