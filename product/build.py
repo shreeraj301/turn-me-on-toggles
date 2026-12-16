@@ -49,7 +49,7 @@ def engine(catalog):
        return
     }''')
     change('sw.onlostpointercapture=e=>up(e,true);','sw.onlostpointercapture=e=>{if(early?.id===e.pointerId)early=null;up(e,true)};')
-    change('if(down||e.button!==0)return;', 'if(down||early||e.button!==0||item.blocked)return;')
+    change('if(down||e.button!==0)return;', 'if(down||early||e.button!==0)return;')
     change('dragging:()=>!!down','dragging:()=>!!down||!!early')
     change('item.describe();dirty=true;wake()', 'item.describe();rememberPose(item);dirty=true;wake()')
     change('if(selected===item)solo.toggleAttribute(\'data-dark\',v>.47)', 'if(selected===item)setInk(v>.47)')

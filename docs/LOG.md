@@ -2,6 +2,16 @@
 
 Newest first. [Current state and plan](PLAN.md) · [Session workflow](../AGENTS.md)
 
+## 2026-12-16 · Integrated review ready for handoff
+
+Continued from 269b1ee on work/current. Changed product/style.css to keep separate grip gestures from being cancelled by browser pinch handling. Empty space still scrolls. In product/app.js, acquire the incoming gallery rows before releasing shared images and pause offscreen controllers. In the 500-item fixture image decode calls dropped from 168 to 14. Large jumps can still be slow.
+
+Ran `python3 product/build.py`, the offline tests in tests/integration/ and the separate scale sweep. All twelve pairs of artwork and room canvases matched the original at the same sizes. Mouse reversals at three speeds, touch drags, simultaneous grips, seven phone rotations, history and fullscreen passed in Chromium. Added the integrated build, pixel comparisons and interactions to scripts/verify.py. See [QA](QA.md) for results and limits.
+
+A staged run also exposed an intermittent missing Chromium click after a synthetic drag. Increased the capture-free settling interval in tests/integration/review.py. The standalone output is unchanged. Check immediate taps on a physical phone.
+
+Feature work stopped at the handoff signal. The HTML, screenshots and checksums are reproducible review outputs. No loader, deployment or main update. Await owner feedback on the single-object entry and gallery interaction. Physical phones and screen readers still need testing.
+
 ## 2026-12-16 · Integrated review in progress
 
 Owner approved the single-toggle homepage with all six live mechanisms. On work/current, recorded original gesture geometry and twelve stable endpoints with tests/integration/baseline.py. The product builder recompiles the frozen source in a disposable tree, requires the original output to match, then attaches the new catalogue and UI. The original artwork and controllers stay authoritative. The desktop fit uses the original 1440 × 900 board and phone C supplies the touch sizing.

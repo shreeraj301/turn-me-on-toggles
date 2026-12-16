@@ -1,4 +1,4 @@
-"""Reproduce the frozen reference set without the private transfer or a server."""
+"""Rebuild the integrated review and frozen references without the private transfer or a server."""
 import argparse
 import hashlib
 import os
@@ -72,10 +72,16 @@ def verify(p, browser, export):
         wanted = digest(ROOT/product)
         require(digest(output)==wanted,'Rebuild differs: '+str(product))
         print('Byte match',output.name)
+    run(p,'.','product/build.py')
+    html=(p/'dist/Turn-Me-On.html').read_text(encoding='utf8')
+    require(not re.search(r'<audio\b|AudioContext\b|navigator\.vibrate|(?:src|href)="https?://',html,re.I),
+            'Check silent offline review')
     if browser:
         for script in ['testc.py','rotations.py']:
             run(p,'mobile',script)
         run(p,'.','tests/switches.py')
+        run(p,'.','tests/integration/endpoints.py')
+        run(p,'.','tests/integration/review.py')
     if export:
         export.mkdir(exist_ok=True,parents=True)
         renderer=ROOT/'studio/kinetic/node_modules'

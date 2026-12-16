@@ -9,6 +9,12 @@ python3 scripts/verify.py
 
 The verifier uses a temporary copy, restores 24 artwork images and eight licensed type inputs by SHA-256 from the existing public brand review, verifies the reference manifests and compares the four rebuilt HTMLs byte for byte. The copy is discarded. To populate the ignored inputs in a working checkout for manual builds, run `python3 scripts/restore.py`. A conflicting input stops restoration.
 
+## Current offline review
+
+Run `python3 product/build.py`, then open `dist/Turn-Me-On.html` locally in a browser. Python and Node suffice to build. The integrated [shell and catalogue](../product/) compile against a temporary rebuild of the original engine. The builder rejects drift in the baseline. The verifier also builds the integrated file in a temporary directory.
+
+For review, open the HTML itself. The original gallery and Mobile C files are references. The SHA-256 digest for this checkpoint is in [STATE](STATE.md).
+
 ## Browser checks
 
 ```sh
@@ -19,12 +25,21 @@ python3 scripts/verify.py --browser
 
 An existing compatible Chromium executable can be selected with the CHROMIUM environment variable. The checks open local files in offline browser contexts. The phone tests cover seven presets. The additional [switch tests](../tests/switches.py) check title text and control positions across twelve desktop reference states, the six original switches and Mobile C, speed and state after rotation. See [QA](QA.md) for coverage limits.
 
+The normal browser run now includes [integrated interactions](../tests/integration/review.py) and [canvas comparisons](../tests/integration/endpoints.py). Run the following separately for captures and repeated-artwork stress checks. Use the default product build before testing.
+
+```sh
+python3 product/build.py
+python3 tests/integration/baseline.py dist/baseline
+python3 tests/integration/review.py --captures dist/captures
+python3 tests/integration/scale.py
+```
+
 ## Editable source map
 
 | Location | Purpose |
 | --- | --- |
 | [Baseline builder](../handoff/Turn-Me-On-Handoff/source/tmo/build.py) | Run `python3 tmo/build.py` from the enclosing source directory. The first five embedded faces in the frozen comparison supply the original fonts. Keep that input intact. |
-| [Mechanisms](../handoff/Turn-Me-On-Handoff/source/src/) and [controllers](../handoff/Turn-Me-On-Handoff/source/tmo/) | Renderers, shared assets, input, lighting and original gallery routing. The build uses exact text replacements. Work on a separate editable copy when integration is approved. |
+| [Mechanisms](../handoff/Turn-Me-On-Handoff/source/src/) and [controllers](../handoff/Turn-Me-On-Handoff/source/tmo/) | Renderers, shared assets, input, lighting and original gallery routing. The build uses exact text replacements. Make integration changes in product/ and keep these reference inputs intact. |
 | [Mobile](../mobile/) | Run `python3 build.py` then `python3 chosen.py` here. The second build checks the comparison digest. Read app.js, page.html and style.css for the interaction model. |
 | [Identity](../studio/kinetic/) | make_review.py regenerates the desktop board from the SVGs, fonts and artwork. assets.cjs and draw.cjs build the paired On assets. |
 | [References](../tests/reference.sha256) | Frozen source and export hashes. Inspect discrepancies before changing any reference. Keep product work and tests separate from the originals. |

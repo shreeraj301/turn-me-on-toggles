@@ -96,13 +96,13 @@ function register(entry,index){
       this.span=span;
       this.engine?.size();
     },
-    update(){
+    update(visible=true){
       this.mount();
       const parent=this===selected?soloStage:slot;
       if(this.tile.parentElement!==parent)parent.append(this.tile);
       this.describe();this.layout();
       if(!this.engine)this.engine=boot(this);
-      this.engine.show(true);
+      this.engine.show(visible);
     },
     release(){
       if(!this.tile)return;
@@ -143,14 +143,19 @@ function metrics(){
 function gridWindow(relayout=false){
   if(selected)return;
   const y=collection.scrollTop;
-  const first=Math.max(0,Math.floor(y/row)-1)*columns;
-  const end=Math.min(items.length,(Math.ceil((y+H)/row)+1)*columns);
-  for(const it of [...residents]){
-    const outside=it.index<first||it.index>=end;
-    if(outside&&!it.engine?.dragging()&&!it.tile.contains(document.activeElement))it.release();
-    else if(relayout||!it.engine)it.update();
+  const start=Math.floor(y/row)*columns, stop=Math.ceil((y+H)/row)*columns;
+  const first=Math.max(0,start-columns), end=Math.min(items.length,stop+columns);
+  // Acquire the incoming window before dropping shared image references.
+  for(let n=first;n<end;n++){
+    const it=items[n],visible=n>=start&&n<stop||!!it.engine?.dragging();
+    if(relayout||!it.engine)it.update(visible);
+    else it.engine.show(visible);
   }
-  for(let n=first;n<end;n++)if(!items[n].tile)items[n].update();
+  for(const it of [...residents]){
+    if(it.index>=first&&it.index<end||it.engine?.dragging())continue;
+    if(!it.tile.contains(document.activeElement))it.release();
+    else it.engine.show(false);
+  }
 }
 collection.onscroll=()=>{
   if(selected)return;

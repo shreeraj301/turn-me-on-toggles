@@ -1,10 +1,12 @@
 # Turn Me On
 
-Six silent, tactile switches. The intended homepage is a single live object. The desktop composition is locked, the identity is Kinetic Serif and the phone choice is Mobile C.
+Six silent, tactile switches. The offline review opens on one live object, Paper Valley. The desktop composition is locked, the identity is Kinetic Serif and the phone choice is Mobile C.
 
 **New session** → [Start here](START-HERE.md) · [Current checkpoint](docs/STATE.md) · [Plan](docs/PLAN.md) · [Project log](docs/LOG.md)
 
-| Open locally | Purpose |
+**Build the integrated review** with `python3 product/build.py` from the checkout. Open `dist/Turn-Me-On.html` in a browser. Use desktop arrows or swipe empty space on phones. In All toggles, drag a switch in place or tap its tile to open it. Use G for the gallery, F for fullscreen and Escape to exit. See [QA](docs/QA.md).
+
+| Frozen references | Purpose |
 | --- | --- |
 | [Mobile C](Turn-Me-On-Mobile-C.html) | Approved phone layout. Swipe empty space, drag the object, open All toggles and rotate. |
 | [Original live build](handoff/Turn-Me-On-Handoff/baseline/Turn-Me-On.html) | Six original controllers and physical behavior. Its gallery-first entry is obsolete. |
@@ -12,7 +14,7 @@ Six silent, tactile switches. The intended homepage is a single live object. The
 | [Brand guide](studio/kinetic/Turn-Me-On-Kinetic-Serif/Kinetic-Serif-Guide.pdf) | Identity rules. [Mobile C](docs/BRIEF.md) supersedes the guide's phone study. |
 | [Earlier mobile comparison](Turn-Me-On-Mobile.html) | Historical A/B/C comparison and frozen font source. |
 
-Download the HTML and open it offline. Product integration is pending a separate decision. There is no deployment in this workflow.
+The review is self-contained and silent. Deployment is deferred.
 
 ## Continue development
 

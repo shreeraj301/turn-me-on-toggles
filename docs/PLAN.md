@@ -1,8 +1,8 @@
 # Current plan · Turn Me On
 
-**16 December 2026 · Integration approved.** The first offline build is on work/current. The original gallery, mobile and brand references remain frozen. The owner authorized the integrated review. Keep public deployment and the loader deferred.
+**16 December 2026 · Integrated review ready.** The reviewed source is on work/current. The [build guide](BUILD-AND-QA.md) generates the standalone HTML from [product/](../product/). Keep main, deployment and loader work on hold.
 
-**Next action** — Verify and refine the new product shell from [product/](../product/) against the reference set. Complete gesture, route, rotation and scale acceptance before review.
+**Next action** — Reproduce the build and compare the owner's first feedback with [QA](QA.md). If still pending, ask the owner to review Paper Valley, drag a different switch in All toggles and open it. Confirm the desired opening object before treating it as final.
 
 ## Decisions that govern the implementation
 
@@ -17,7 +17,7 @@
 | Interaction | A short tap anywhere in a cell opens that item. A deliberate mechanism drag operates it in place. Background scrolling must still work. Preserve each switch's independent state through navigation, zoom and rotation. |
 | Scope | Keep the original artwork, motion, silent operation and embedded offline export. Preserve desktop. No work on other brand directions. Loader design comes later. |
 
-## Next milestone
+## Integration checklist · implemented for review
 
 1. Reproduce the baseline. Inventory the six mechanisms, gestures and rendered bounds before modifying the shell. Record reference captures at both endpoints.
 2. Bring up a fresh single-object view before the first paint. Keep the lamp cable against the top edge and allow for the fan tassel, dynamic shadows, recoil and safe areas. Use the versioned header artwork for dark and light states. Test title spacing individually.

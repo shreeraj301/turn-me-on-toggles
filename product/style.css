@@ -25,7 +25,10 @@ svg,img{display:block;pointer-events:none}
 #collection::-webkit-scrollbar{display:none}
 #grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:var(--row);align-content:start;min-height:100%}
 .slot{position:relative;isolation:isolate;min-width:0;min-height:0}
-.open,#grid .switch{cursor:zoom-in;touch-action:pan-y pinch-zoom}
+.open{cursor:zoom-in;touch-action:pan-y pinch-zoom}
+/* A second grip can operate another object. Empty space still pans and zooms. */
+#grid .switch{cursor:zoom-in;touch-action:pan-y}
+#grid .grip{touch-action:none}
 #grid .switch:active{cursor:grabbing}
 .open:focus-visible{outline-offset:-4px}
 .top,.base{position:absolute;left:max(var(--pad),calc(var(--sl) + 12px));right:max(var(--pad),calc(var(--sr) + 12px));height:44px;display:flex;align-items:center;pointer-events:none;transform:translateY(-50%)}
