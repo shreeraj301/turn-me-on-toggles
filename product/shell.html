@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e9">
+<meta name="description" content="Six tactile switches. Slide the sun, pull a cord, flip the cards, move the tide, turn the iris and unfold the moon.">
+<title>Turn Me On</title>
+<link rel="icon" type="image/svg+xml" href="%%ICON%%">
+<link rel="apple-touch-icon" href="%%APPICON%%">
+<style>%%STYLES%%</style>
+</head>
+<body>
+<main id="solo" aria-labelledby="name">
+  <div id="scene"></div>
+  <header class="top">
+    <div class="brand" role="img" aria-label="Turn Me On">
+      <img class="day" alt="" src="%%LIGHT%%" draggable="false">
+      <img class="night" alt="" src="%%DARK%%" draggable="false">
+    </div>
+    <a id="all" href="#/all" aria-keyshortcuts="G">All toggles</a>
+    <button id="full" type="button" aria-label="Enter fullscreen" aria-keyshortcuts="F">%%FULL%%</button>
+  </header>
+  <a id="prev" class="arrow" aria-keyshortcuts="ArrowLeft">%%ARROW%%</a>
+  <a id="next" class="arrow" aria-keyshortcuts="ArrowRight">%%ARROW%%</a>
+  <footer class="base">
+    <h1 id="name" aria-live="polite"></h1>
+    <button id="pace" type="button">1×</button>
+  </footer>
+</main>
+<main id="collection" hidden aria-label="All toggles">
+  <div id="grid" role="list"></div>
+</main>
+<template id="item">
+  <div class="tile">
+    <canvas class="field" width="1" height="1" aria-hidden="true"></canvas>
+    <a class="open"></a>
+    <div class="stage">
+      <canvas class="art" width="1" height="1" aria-hidden="true"></canvas>
+      <button type="button" class="switch" role="switch"></button>
+    </div>
+  </div>
+</template>
+<div id="announce" class="sr" role="status"></div>
+<script>
+%%SCRIPT%%
+</script>%%NOTICES%%

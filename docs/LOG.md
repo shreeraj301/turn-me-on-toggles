@@ -2,6 +2,12 @@
 
 Newest first. [Current state and plan](PLAN.md) · [Session workflow](../AGENTS.md)
 
+## 2026-12-16 · Integrated review in progress
+
+Owner approved the single-toggle homepage with all six live mechanisms. On work/current, recorded original gesture geometry and twelve stable endpoints with tests/integration/baseline.py. The product builder recompiles the frozen source in a disposable tree, requires the original output to match, then attaches the new catalogue and UI. The original artwork and controllers stay authoritative. The desktop fit uses the original 1440 × 900 board and phone C supplies the touch sizing.
+
+Ran `python3 scripts/verify.py`, `python3 product/build.py` and a six-object Chromium smoke check offline. All six opened and flipped independently. Continue the acceptance tests and deliver the review. Keep main unchanged.
+
 ## 2026-12-16 · One public repository and puwn
 
 The owner chose this repository for Turn Me On only. Keep main stable and use work/current here for unfinished work. The command puwn means update the records, verify and push the reviewed snapshot, check the remote and report the next action. A low-context signal at 20% triggers the handoff. The earlier nine-file checkpoint was verified at 6888d9b.

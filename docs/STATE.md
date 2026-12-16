@@ -1,21 +1,13 @@
 # Turn Me On · current checkpoint
 
-Status: waiting for owner approval of product integration
+Status: Integration approved and underway on work/current.
 
-Scope: Project continuity in this one public repository. No app integration, new switches, loader or deployment authorized by this checkpoint.
+Scope: Build the single-toggle-first offline review in this repository. Preserve the original six controls, Kinetic Serif, paired On, locked desktop and phone C. No deployment, loader, main update or new toggle.
 
-Progress: The repository contains the editable mechanisms, Kinetic Serif sources, mobile builders, offline review files, reference tests and the puwn workflow. The live baseline starts on its grid. The desktop board is a static design reference. Mobile C is interactive. No unified app exists yet.
+Progress: Captured twelve original endpoints and grip bounds. The new standalone shell builds from product/ and the unchanged baseline. It includes swipe and keyboard navigation, live gallery, speed, fullscreen and routes. Paper Valley opens for review. No server is necessary.
 
-Checks: Run `python3 scripts/verify.py --browser` in a clean checkout. See [QA](QA.md) for tested environments and limits. The actual revision is the branch tip returned by Git, available from [resume.py](../scripts/resume.py).
+Checks: Run `python3 scripts/verify.py` and `python3 product/build.py`. Open dist/Turn-Me-On.html locally. Smoke-tested opening each tile and operating the six switches in offline Chromium on desktop.
 
-Open: No unfinished product edits or running service. Paper Valley as permanent default, title fonts, tablet layout, routing, transition curves and native fullscreen details are proposals. Real phone and screen-reader tests remain open.
+Open: Gesture, rotation, fullscreen, history, scale, performance and visual regression checks before delivery. Physical phones and screen readers remain unverified.
 
-Next: Wait for the owner's explicit integration go. Then capture both endpoints and gesture bounds of all six mechanisms from the original baseline before editing a separate working copy of the single-toggle homepage.
-
-## Critical files
-
-- [Current plan](PLAN.md) and [owner brief](BRIEF.md)
-- [Original source](../handoff/Turn-Me-On-Handoff/source/) and [phone interaction code](../mobile/app.js)
-- [Design references](DESIGN.md) and [verification](BUILD-AND-QA.md)
-
-Keep this page short. Use [LOG](LOG.md) for history and [DECISIONS](DECISIONS.md) for reasons.
+Next: Finish the desktop and touch acceptance tests against the integrated file, fix any regressions, then deliver the standalone review with QA evidence. The owner's go for this work is current.

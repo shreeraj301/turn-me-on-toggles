@@ -1,10 +1,8 @@
 # Current plan · Turn Me On
 
-**16 December 2026 · Repository continuity.** The project now has one recovery path through [START-HERE](../START-HERE.md), current records, reproducible reference checks and a puwn procedure. No product changes were made.
+**16 December 2026 · Integration approved.** The first offline build is on work/current. The original gallery, mobile and brand references remain frozen. The owner authorized the integrated review. Keep public deployment and the loader deferred.
 
-**Product milestone.** Brand choice and responsive layout decisions are settled. The phone preview is interactive. The original playable build still opens on its grid. The desktop review is an artwork study. No single production build combines them yet.
-
-**Next action** — With the owner's go for integration, reproduce the original build, then create the single-toggle-first shell in a separate editable working copy. Retain the six live controllers and the existing desktop composition. Deliver a standalone HTML for review. The request to store the project on GitHub covers repository continuity. The loader and public deployment remain deferred.
+**Next action** — Verify and refine the new product shell from [product/](../product/) against the reference set. Complete gesture, route, rotation and scale acceptance before review.
 
 ## Decisions that govern the implementation
 
@@ -30,7 +28,7 @@
 
 ## Session continuity
 
-Read [the current checkpoint](STATE.md), [GitHub procedure](GITHUB.md) and [build instructions](BUILD-AND-QA.md). Use only this public repository. The owner’s puwn instruction closes a checkpoint. Compare branch tips and preserve intervening changes. A new product pass begins when the owner explicitly authorizes integration. The original [execution plan](../handoff/Turn-Me-On-Handoff/EXECUTION.md) supplies implementation detail where it agrees with the [current brief](BRIEF.md).
+Read [the current checkpoint](STATE.md), [GitHub procedure](GITHUB.md) and [build instructions](BUILD-AND-QA.md). Use only this public repository. The owner’s puwn instruction closes a checkpoint. Compare branch tips and preserve intervening changes. The owner approved the current integration pass. The original [execution plan](../handoff/Turn-Me-On-Handoff/EXECUTION.md) supplies implementation detail where it agrees with the [current brief](BRIEF.md).
 
 ### Pass 1 · One live homepage
 

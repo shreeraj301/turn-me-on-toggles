@@ -1,0 +1,8 @@
+[
+  {"slug":"paper-valley","name":"Paper Valley","model":"valley","label":"Moonlight","face":"Valley","span":1190,"phone":1.0,"cell":0.87},
+  {"slug":"pull-cord","name":"Pull Cord","model":"lamp","label":"Light","invert":true,"face":"Cord","span":1100,"phone":0.85,"cell":0.74},
+  {"slug":"split-flap","name":"Split Flap","model":"flap","label":"Night","start":1,"face":"Flap","span":1140,"phone":1.0,"cell":0.88},
+  {"slug":"living-tide","name":"Living Tide","model":"jelly","label":"High tide","start":1,"face":"Tide","span":1180,"phone":0.86,"cell":0.69},
+  {"slug":"aperture","name":"Aperture","model":"lens","label":"Open iris","invert":true,"face":"Number","span":1150,"phone":0.87,"cell":0.73},
+  {"slug":"moonfold","name":"Moonfold","model":"fan","label":"Moonlight","face":"Moon","span":1120,"phone":0.98,"cell":0.84}
+]
